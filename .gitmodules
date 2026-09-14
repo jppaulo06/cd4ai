@@ -1,0 +1,3 @@
+[submodule "examples/Divination"]
+	path = examples/Divination
+	url = git@github.com:jppaulo06/Divination.git
