@@ -30,7 +30,17 @@ organizes evaluation around development, CI/CD, and production monitoring. The
 also explicitly connects production failures back to development datasets.
 
 The workflow screenshot supplied for this study shows two environments and two
-feedback paths. Its labels map to CD4AI as follows:
+feedback paths. The annotated adaptation below highlights the CD4AI stages:
+
+![CD4AI mapping of the DeepEval workflow: testing in the development panel, monitoring in the production panel, and curation along the return path from production to evaluation datasets.](assets/deepeval-cd4ai-annotated.png)
+
+*Annotated adaptation of the supplied screenshot, corresponding to DeepEval's
+[multi-turn evaluation workflow](https://deepeval.com/guides/guides-multi-turn-evaluation#workflows-for-multi-turn-evals).
+The CD4AI labels are our interpretation; curation is implicit in the return path.
+See the [original screenshot](assets/deepeval-workflow-original.jpg) and
+[image provenance](assets/README.md).*
+
+Its labels map to CD4AI as follows:
 
 | Workflow element | CD4AI interpretation |
 | --- | --- |
