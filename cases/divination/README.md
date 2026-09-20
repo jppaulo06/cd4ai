@@ -89,7 +89,7 @@ git submodule update --init --recursive
 cd cases/divination/implementation
 ```
 
-The configured submodule URL uses SSH and requires GitHub SSH access.
+The submodule uses HTTPS, so initialization does not require an SSH key.
 
 ## References
 
