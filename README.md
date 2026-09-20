@@ -117,11 +117,6 @@ of the implementation.
 | Braintrust | Commercial platform for logging, human review, and evaluation | [Case study](cases/braintrust/README.md) — documented five-stage cycle with an explicit annotation stage read as curation | [External documentation](https://www.braintrust.dev/docs/workflow) |
 | MLflow | Open-source platform with tracing, review queues, datasets, and pytest-based regression tests | [Case study](cases/mlflow/README.md) — documented "testing loop" from captured failures to a CI gate | [External documentation](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/) |
 
-To add a case, start from the [case study template](cases/TEMPLATE.md), adapting
-its level of detail to the evidence available. Explain which behavior is observed,
-documented by the project, or interpreted through CD4AI. A case may illustrate only
-part of the cycle; state the extent of its coverage.
-
 Each case lives in `cases/<case-name>/`, with its analysis in `README.md` and an
 optional local implementation in `implementation/`. Cases can also link to
 external documentation or source code.
