@@ -34,8 +34,11 @@ figure only to show the public three-node summary of the loop.
 The annotated figure is not an overlay on the screenshot. Because the source is
 a text page, the figure was drawn as a diagram in draw.io from the page's stage
 names and descriptions, and exported with the diagram XML embedded
-(`drawio -x -f png -e -b 10 -s 1.5`). The `.drawio` file is the complete
-record of its construction; there is no image-generation prompt, unlike the
+(`drawio -x -f png -e -b 10 -s 1.5`). The exporter wrote the embedded-XML
+chunk with an invalid checksum and no trailing `IEND` chunk; the PNG was
+repaired by recomputing the checksum and appending `IEND`, without changing
+pixels or the embedded XML. The `.drawio` file is the complete record of its
+construction; there is no image-generation prompt, unlike the
 [DeepEval](../../deepeval/assets/README.md) and
 [Divination](../../divination/assets/README.md) figures.
 
