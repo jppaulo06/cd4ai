@@ -115,6 +115,7 @@ of the implementation.
 | Divination | RAG assistant for D&D questions | [Case study](cases/divination/README.md) — current stages and remaining connection to the eval dataset | [Local implementation](cases/divination/implementation/README.md) |
 | DeepEval + Confident AI | Evaluation framework and platform for production feedback | [Case study](cases/deepeval/README.md) — documented workflow connecting evaluations, monitoring, and curation | [External framework](https://github.com/confident-ai/deepeval) |
 | Braintrust | Commercial platform for logging, human review, and evaluation | [Case study](cases/braintrust/README.md) — documented five-stage cycle with an explicit annotation stage read as curation | [External documentation](https://www.braintrust.dev/docs/workflow) |
+| MLflow | Open-source platform with tracing, review queues, datasets, and pytest-based regression tests | [Case study](cases/mlflow/README.md) — documented "testing loop" from captured failures to a CI gate | [External documentation](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/) |
 
 To add a case, start from the [case study template](cases/TEMPLATE.md), adapting
 its level of detail to the evidence available. Explain which behavior is observed,

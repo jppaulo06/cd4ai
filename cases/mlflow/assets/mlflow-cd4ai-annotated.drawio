@@ -1,0 +1,120 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="title" value="MLflow&#39;s testing loop read through CD4AI" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="40" y="20" width="700" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="subtitle" value="Top row: the five steps of &quot;The testing loop&quot; in MLflow&#39;s regression-testing guide (genai/eval-monitor/regression-testing). Colored bands and bottom row: this repository&#39;s interpretation through CD4AI." style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="40" y="58" width="1200" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- CD4AI bands -->
+    <mxCell id="bandMon" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4BD6AE;fillOpacity=22;strokeColor=#4BD6AE;strokeWidth=2.5;arcSize=4;" vertex="1" parent="1">
+      <mxGeometry x="40" y="110" width="580" height="600" as="geometry"/>
+    </mxCell>
+    <mxCell id="bandCur" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFBB66;fillOpacity=22;strokeColor=#FFBB66;strokeWidth=2.5;arcSize=4;" vertex="1" parent="1">
+      <mxGeometry x="640" y="110" width="340" height="600" as="geometry"/>
+    </mxCell>
+    <mxCell id="bandTest" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#59B4FF;fillOpacity=22;strokeColor=#59B4FF;strokeWidth=2.5;arcSize=4;" vertex="1" parent="1">
+      <mxGeometry x="1000" y="110" width="340" height="600" as="geometry"/>
+    </mxCell>
+
+    <!-- Band headers -->
+    <mxCell id="hdrMon" value="2. Monitoring" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#0E7C7B;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="60" y="120" width="360" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="hdrMonSub" value="CD4AI interpretation of Set up, Run &amp; observe, and Capture failures" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#0E7C7B;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="60" y="148" width="540" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="hdrCur" value="3. Curation" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#8A6508;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="660" y="120" width="300" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="hdrCurSub" value="CD4AI interpretation of Write a regression test" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#8A6508;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="660" y="148" width="300" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="hdrTest" value="1. Testing" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#1F4E9B;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1020" y="120" width="300" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="hdrTestSub" value="CD4AI interpretation of Gate in CI" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#1F4E9B;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1020" y="148" width="300" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- MLflow steps (top row) -->
+    <mxCell id="stSetup" value="&lt;b&gt;Set up&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&quot;wire up tracing, so every agent run is captured&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="60" y="200" width="160" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="stObserve" value="&lt;b&gt;Run &amp;amp; observe&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&quot;review the resulting traces in the MLflow UI to find where it misbehaves&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="250" y="200" width="160" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="stCapture" value="&lt;b&gt;Capture failures&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&quot;A failure in production, a thumbs-down, or feedback logged on a trace is the raw material for your next test.&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="440" y="200" width="160" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="stWrite" value="&lt;b&gt;Write a regression test&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&quot;pin its input and assert the behavior you actually wanted&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="725" y="200" width="170" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="stGate" value="&lt;b&gt;Gate in CI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&quot;Run the suite on every pull request so the regression can never come back unnoticed.&quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="1085" y="200" width="170" height="110" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e1" edge="1" parent="1" source="stSetup" target="stObserve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="stObserve" target="stCapture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="stCapture" target="stWrite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" edge="1" parent="1" source="stWrite" target="stGate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Return path: stated as a loop in the text, not drawn on the page -->
+    <mxCell id="eReturn" edge="1" parent="1" source="stGate" target="stObserve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=2;dashed=1;endArrow=block;endFill=1;" value="&quot;The best regression suites are not written up front, they are grown from real failures.&quot; (loop stated in the text; no return arrow is drawn on the page)">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1170" y="385"/>
+          <mxPoint x="330" y="385"/>
+        </Array>
+        <mxPoint x="0" y="-14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Bottom row cards -->
+    <mxCell id="cardMon" value="&lt;b&gt;Documented mechanisms&lt;/b&gt;&lt;br&gt;&lt;br&gt;&#8226; Tracing captures every run; asynchronous logging for production&lt;br&gt;&lt;br&gt;&#8226; Automatic evaluation: registered LLM judges score logged traces with a sample rate and a filter string (LLM judges only; needs an AI Gateway endpoint)&lt;br&gt;&lt;br&gt;&#8226; End-user feedback attached to traces with &lt;font face=&quot;monospace&quot;&gt;log_feedback()&lt;/font&gt;&lt;br&gt;&lt;br&gt;&#8226; &lt;font face=&quot;monospace&quot;&gt;search_traces()&lt;/font&gt; with filters such as &lt;font face=&quot;monospace&quot;&gt;tag.quality_score &amp;lt; 0.7&lt;/font&gt;; AI issue detection clusters recurring problems" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E7C7B;strokeWidth=1.5;fontSize=11;align=left;verticalAlign=top;spacing=8;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="420" width="540" height="250" as="geometry"/>
+    </mxCell>
+    <mxCell id="cardCur" value="&lt;b&gt;Documented mechanisms&lt;/b&gt;&lt;br&gt;&lt;br&gt;&#8226; Review queues (experimental, MLflow 3.14): reviewers answer &lt;i&gt;feedback&lt;/i&gt; or &lt;i&gt;expectation&lt;/i&gt; questions; answers are logged onto the trace&lt;br&gt;&lt;br&gt;&#8226; Expectations are ground truth &quot;always created by humans&quot;, via UI or &lt;font face=&quot;monospace&quot;&gt;log_expectation()&lt;/font&gt;&lt;br&gt;&lt;br&gt;&#8226; Two shapes of regression case: a dataset record (trace + expectations, via &lt;font face=&quot;monospace&quot;&gt;merge_records()&lt;/font&gt; or &quot;Add to evaluation dataset&quot;) or a &lt;font face=&quot;monospace&quot;&gt;@mlflow.test&lt;/font&gt; function" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11;align=left;verticalAlign=top;spacing=8;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+      <mxGeometry x="660" y="420" width="300" height="250" as="geometry"/>
+    </mxCell>
+    <mxCell id="cardTest" value="&lt;b&gt;Documented mechanisms&lt;/b&gt;&lt;br&gt;&lt;br&gt;&#8226; &lt;font face=&quot;monospace&quot;&gt;@mlflow.test&lt;/font&gt; runs &lt;font face=&quot;monospace&quot;&gt;mlflow.genai.evaluate()&lt;/font&gt; under pytest; &lt;font face=&quot;monospace&quot;&gt;assert result.passed&lt;/font&gt;&lt;br&gt;&lt;br&gt;&#8226; &quot;A failing assertion fails the pytest job, which fails the check, which blocks the pull request&quot;&lt;br&gt;&lt;br&gt;&#8226; Dataset evaluation answers a &quot;measurement&quot; question; a regression test answers a &quot;gating&quot; question&lt;br&gt;&lt;br&gt;&#8226; Datasets: &quot;Prevent regressions. Create a &#39;golden set&#39; of examples that must always work correctly.&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E9B;strokeWidth=1.5;fontSize=11;align=left;verticalAlign=top;spacing=8;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+      <mxGeometry x="1020" y="420" width="300" height="250" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="eMonCur" edge="1" parent="1" source="cardMon" target="cardCur" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.9;entryDx=0;entryDy=0;rounded=0;html=1;strokeColor=#8A6508;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#8A6508;fontStyle=1;" value="Candidate interactions">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="-12" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="eCurTest" edge="1" parent="1" source="cardCur" target="cardTest" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.9;entryDx=0;entryDy=0;rounded=0;html=1;strokeColor=#1F4E9B;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#1F4E9B;fontStyle=1;" value="New regression cases">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="-12" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="eTestMon" edge="1" parent="1" source="cardTest" target="cardMon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0E7C7B;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#0E7C7B;fontStyle=1;" value="Approved change deployed">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1170" y="740"/>
+          <mxPoint x="330" y="740"/>
+        </Array>
+        <mxPoint x="0" y="-14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="legend" value="Blue: testing &#183; Teal: monitoring &#183; Amber: curation (same colors as the other cases&#39; figures). Edge labels in the bottom row are the CD4AI dynamics from this repository&#39;s README. Step names and quoted phrases are from MLflow documentation accessed on 2026-09-20; the CD4AI mapping is not a label used by MLflow. Review queues and MLflow&#39;s hosted labeling sessions are different features; only the former is documented for open-source MLflow." style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;strokeColor=none;fillColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="770" width="1300" height="50" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
