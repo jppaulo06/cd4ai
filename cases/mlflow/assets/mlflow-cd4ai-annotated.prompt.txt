@@ -1,0 +1,16 @@
+Use case: compositing.
+Asset type: technical case-study figure for a GitHub README.
+Primary request: compose the three supplied official product UI screenshots into a beautiful, restrained CD4AI annotation figure. The actual screenshots must dominate. This is NOT a mockup and NOT a prose flowchart. Keep real interface content, white UI background, labels, data and controls faithful to the sources. Do not invent or translate UI. Remove decorative outer screenshot backdrops where appropriate. Crop blank space and surplus table rows for legibility, but do not rearrange controls or change values.
+Visual design: near-black navy background #101522, clean typography, generous spacing, understated rounded screenshot frames. Stage colors: Monitoring teal #4BD6AE, Curation amber #FFBB66, Testing blue #59B4FF. Use a large portrait or nearly square canvas approximately 1800 by 1800. Three wide screenshot strips stacked vertically; give each strip most of the canvas width. At the LEFT of each screenshot place its large colored stage number/name and one short description. Avoid prose inside the figure. Stage labels and annotation text must remain legible at 900px rendered width.
+Order from top to bottom: 2 MONITORING, 3 CURATION, 1 TESTING. Connect the stages with a single thin arrow path down the left gutter, with short labels, and a blue return arrow along the outer LEFT margin from Testing back UP to Monitoring. Never draw arrows across screenshots. No repeated conceptual diagram, no bullet lists, no extra workflow cards. No fake browser chrome.
+Footer verbatim: "Official UI examples from separate sessions · CD4AI mapping by this repository"
+These screenshots are official examples, not records of one interaction passing through all steps. Preserve screenshot values, but never label them as our measured results or claim an executed end-to-end experiment.
+Title: "CD4AI in MLflow"
+Input images: Image 1 = official Traces selection/queue UI (Monitoring); Image 2 = official focused review UI (Curation); Image 3 = official regression test results UI (Testing).
+Monitoring row: preserve Traces heading, selection checkboxes, a few request/response rows and the OPEN queue menu (Ground Truth, Overall Correctness, Tooling correctness). Description: "Select traces for review".
+Curation row: preserve the real user question, beginning of the answer and Feedback field with Decline/Submit controls. Crop the large empty bottom area. Do not invent an Expected output field; expected behavior is documented in the accompanying README. Description: "Inspect the interaction".
+Testing row: preserve Test/Request/Result column headings and real example rows with their existing pass/fail result badges. Crop excessive whitespace between column titles and first row if that can be done without altering data; otherwise retain it. No invented pass counts or corrected output. Description: "Run regression cases".
+First downward connector label: "Selected interactions".
+Second downward connector label: "Expected behavior → regression case".
+Upward return connector label: "Deploy and observe".
+Only these stage headings, short descriptions, connector labels, title and footer are added text.

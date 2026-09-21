@@ -1,49 +1,39 @@
 # MLflow figures
 
-These figures were created on 2026-09-20.
+The current figure was composed on 2026-09-21 from interface images published
+in MLflow's documentation. The downloaded source files below are unmodified.
 
-| File | Content |
+| Original | Source and role |
 | --- | --- |
-| [mlflow-regression-testing-original.png](mlflow-regression-testing-original.png) | Unmodified screenshot of the [Regression Testing and CI/CD](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/) documentation page, including "The testing loop". |
-| [mlflow-review-queues-original.png](mlflow-review-queues-original.png) | Unmodified screenshot of the [Review queues](https://mlflow.org/docs/latest/genai/assessments/review-queues/) documentation page. |
-| [mlflow-cd4ai-annotated.png](mlflow-cd4ai-annotated.png) | Annotated adaptation of the testing loop, with the CD4AI mapping. |
-| [mlflow-cd4ai-annotated.drawio](mlflow-cd4ai-annotated.drawio) | Editable source of the annotated figure. |
+| [Trace selection](mlflow-traces-source.png) | [Review queues](https://mlflow.org/docs/latest/genai/assessments/review-queues/), [image file](https://mlflow.org/docs/latest/images/assessments/review-queue-assign-to-reviewers.png). Monitoring: inspect stored interactions and select review queues. |
+| [Focused review](mlflow-review-source.png) | [Review queues](https://mlflow.org/docs/latest/genai/assessments/review-queues/), [image file](https://mlflow.org/docs/latest/images/assessments/review-queue-focus-mode.png). Curation: read the interaction and record feedback. |
+| [Regression results](mlflow-tests-source.png) | [Regression testing](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/), [image file](https://mlflow.org/docs/latest/images/mlflow-3/eval-monitor/regression-test-result-table.png). Testing: retained cases with individual assertion results. |
 
-## Capture conditions
+[The annotated figure](mlflow-cd4ai-annotated.png) was created with the built-in
+`image_gen` tool in image-edit/compositing mode, using those three files. The
+[exact prompt](mlflow-cd4ai-annotated.prompt.txt) records the layout and
+constraints. The composition trims blank space and adds the CD4AI labels and
+arrows. It was visually checked for the stage mapping, arrow directions,
+review controls, and example pass/fail results.
 
-The screenshots were taken with headless Chromium
-(`chromium-browser --headless=new --window-size=1440,2600 --screenshot`) on the
-review date, without a logged-in session, as served to an anonymous visitor in
-the site's dark theme. The page header identifies the documentation as
-"Version: 3.16.1 (latest)". Each capture covers the top 2600 pixels; both pages
-continue below. Page text was also saved from the HTML and used to check every
-quoted phrase in the case study.
+This is an AI-assisted adaptation, not a pixel-preserving overlay. Use the source
+images for exact interface text and values. The screenshots show different
+examples from the documentation, not successive steps of one observed failure.
+The displayed test results belong to MLflow's example, not an evaluation run by
+this repository. No server or evaluation was run to produce this figure.
 
-## Annotation and interpretation
+The pictured review form contains a feedback question. The review-queue guide
+also documents expectation questions for recording desired behavior. The arrow
+to testing summarizes that preparation and the creation of a retained case;
+it does not imply that submitting feedback automatically creates a test. The
+return arrow expresses the conceptual return to application use. Blue testing,
+teal monitoring, and amber curation match the other case studies.
 
-The annotated figure is not an overlay on the screenshot. The regression-testing
-page presents "The testing loop" as a vertical list of five steps with icons;
-the figure was drawn in draw.io from those step names and descriptions, and
-exported with the diagram XML embedded (`drawio -x -f png -e -b 10 -s 1.5`).
-The exporter wrote the embedded-XML chunk with an invalid checksum and no
-trailing `IEND` chunk; the PNG was repaired by recomputing the checksum and
-appending `IEND`, without changing pixels or the embedded XML. The `.drawio`
-file is the complete record of the figure's construction.
+## Earlier material
 
-The top row reproduces the five step names and quotes from their descriptions.
-The dashed return arrow carries the page's sentence about suites *"grown from
-real failures"*; it is dashed because the page states a loop in prose but draws
-no arrow.
-
-Everything else is this repository's interpretation:
-
-- The teal **monitoring**, amber **curation**, and blue **testing** bands, with
-  the same hues as the other cases' figures (`#4BD6AE`, `#FFBB66`, `#59B4FF`).
-- The bottom row of "Documented mechanisms", summarized from the pages cited in
-  the case study rather than from the regression-testing page alone.
-- The three edge labels in the bottom row, which are the CD4AI dynamics from
-  this repository's README.
-
-The figure was visually checked against the screenshot for the step names,
-order, and quoted descriptions. It does not depict an executed evaluation, a
-deployment, or a verified fix.
+The [previous diagram](archive/mlflow-cd4ai-annotated.png) and its
+[draw.io source](archive/mlflow-cd4ai-annotated.drawio) are retained as an archive.
+The draw.io file describes that earlier diagram, not the current image. The
+[regression-guide capture](mlflow-regression-testing-original.png) and
+[review-queue-guide capture](mlflow-review-queues-original.png) from 2026-09-20
+are also retained; neither is an input to the current figure.
