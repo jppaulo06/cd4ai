@@ -7,6 +7,8 @@ public `main` branch, accessed on the review date. This is an analysis of a
 documented workflow and its supporting tools. No application or platform account
 was used to execute the cycle during this review. Upstream links are mutable.
 
+Key sources: [dated PDF snapshots](assets/sources/README.md).
+
 ## Context
 
 DeepEval is an open-source framework for evaluating LLM applications. It supports
@@ -16,7 +18,8 @@ can be used independently. This case examines their combined workflow, as
 described in the [official FAQ](https://deepeval.com/docs/faq).
 
 The connection to CD4AI is particularly clear in the
-[multi-turn evaluation guide](https://deepeval.com/guides/guides-multi-turn-evaluation#feed-production-data-back-to-development):
+[multi-turn evaluation guide](https://deepeval.com/guides/guides-multi-turn-evaluation#feed-production-data-back-to-development)
+([PDF](assets/sources/multi-turn-evaluation-2026-09-21.pdf)):
 it recommends turning failing production conversations into conversational
 goldens and adding them to the development dataset. This analysis maps that
 documented feedback loop to CD4AI; it does not imply that the maintainers use the

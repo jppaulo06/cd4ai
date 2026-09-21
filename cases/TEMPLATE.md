@@ -53,4 +53,9 @@ Link to the documentation, articles, source files, or shareable evidence support
 the analysis. Prefer versioned links when available. For closed-source cases,
 describe the accessible evidence and its scope.
 
+Archive the key external pages in `assets/sources/` as dated PDFs. Keep an index
+with the original URL, capture date, relevant evidence, and any selected tabs or
+other capture limits. Preserve older snapshots when updating a source. For sources
+already retained in a submodule, record the commit and file paths instead.
+
 If an executable example is available, link to its setup guide here.

@@ -7,6 +7,8 @@ plus local screenshots of its monitoring and curation interface using synthetic
 demonstration data. This is an analysis of work in progress, not a report of a
 completed deployment experiment.
 
+Key sources: [versioned source index](assets/sources/README.md).
+
 ## Context
 
 Divination is a conversational assistant for Dungeons & Dragons questions. It

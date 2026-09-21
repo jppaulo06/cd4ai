@@ -121,6 +121,10 @@ Each case lives in `cases/<case-name>/`, with its analysis in `README.md` and an
 optional local implementation in `implementation/`. Cases can also link to
 external documentation or source code.
 
+Key supporting pages are preserved as dated PDFs in each case's `assets/sources/`,
+with an index of original URLs and capture details. Sources already retained in a
+Git submodule are indexed at the referenced commit.
+
 ## Project documents
 
 - [CD4AI paper draft](files/miniplop-cd4ai.pdf): academic presentation of the pattern.

@@ -6,11 +6,14 @@
 This case maps documented capabilities to CD4AI; no MLflow server or evaluation
 was run for this review. Links to `latest` may change.
 
+Key sources: [dated PDF snapshots](assets/sources/README.md).
+
 ## Context
 
 MLflow is an open-source platform whose GenAI features include tracing,
 evaluation, review, and datasets. Its
 [regression-testing guide](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/)
+([PDF](assets/sources/regression-testing-2026-09-21.pdf))
 describes a loop in which observed failures become tests that run on subsequent
 changes. This provides a direct connection to CD4AI.
 
