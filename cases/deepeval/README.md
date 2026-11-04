@@ -42,8 +42,7 @@ feedback paths. The annotated adaptation below highlights the CD4AI stages:
 *Annotated adaptation of the supplied screenshot, corresponding to DeepEval's
 [multi-turn evaluation workflow](https://deepeval.com/guides/guides-multi-turn-evaluation#workflows-for-multi-turn-evals).
 The CD4AI labels are our interpretation; curation is implicit in the return path.
-See the [original screenshot](assets/deepeval-workflow-original.jpg) and
-[image provenance](assets/README.md).*
+See the [original screenshot](assets/deepeval-workflow-original.jpg).*
 
 Its labels map to CD4AI as follows:
 
