@@ -20,9 +20,9 @@ and why feedback from actual interactions matters for this case.
 
 | Stage | Behavior in this case | Supporting evidence |
 | --- | --- | --- |
-| Testing | <what is evaluated and how results affect delivery> | <reference> |
+| Evaluation | <what is evaluated and how results affect delivery> | <reference> |
 | Monitoring | <what is observed and how interactions are selected> | <reference> |
-| Curation | <how candidates are reviewed and become regression cases> | <reference> |
+| Curation | <how candidates are reviewed and become reusable evaluation cases> | <reference> |
 
 Explain the connections between stages. Distinguish implemented behavior from
 available tooling, proposed steps, and your interpretation through CD4AI. Do not
@@ -30,10 +30,26 @@ attribute explicit adoption of the pattern without supporting evidence.
 
 ## A concrete interaction through the cycle
 
-Follow a shareable interaction from observation through review, creation of a
-regression case, and evaluation of a subsequent change. Link to evidence where
+Follow a shareable interaction from observation through review, creation of an
+evaluation case, and evaluation of a subsequent change. Link to evidence where
 available. If the available material only demonstrates part of that path, identify
 where it ends. Label illustrative scenarios as such.
+
+## Result interpretation and delivery decisions
+
+Explain what evidence distinguishes continuing limitations from new or worsened
+behavior. Identify any comparison reference, case history, assessment criteria,
+or review process. Do not infer a regression solely from a failing result.
+
+Describe the documented delivery rule: which results block a change, which
+remain visible without blocking, and how the decision is enforced. Distinguish
+an evaluation command failing from a required merge check or deployment gate.
+Do not assume that known issues are optional or that separate datasets are used.
+
+For each claim, identify whether it is documented guidance, an available
+capability, inspected implementation, or an observed execution. Record missing
+evidence as not documented in the reviewed sources, rather than as absent from
+the product. Separate an actual case lifecycle from an illustrative example.
 
 ## Implementation choices
 

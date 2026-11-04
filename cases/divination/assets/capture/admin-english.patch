@@ -1,0 +1,1143 @@
+diff --git a/frontend/README.md b/frontend/README.md
+index d5e39f0..32ec8a8 100644
+--- a/frontend/README.md
++++ b/frontend/README.md
+@@ -3,6 +3,11 @@
+ Vue 3 + Vuetify 3 chat interface for the Divination D&D rules assistant.
+ Talks to the FastAPI backend over the `/v1` endpoints.
+ 
++The monitoring, sampling, and confirmed-defects screens under `/admin` use
++English labels and explanations. Chat controls remain in Portuguese. Questions,
++answers, retrieved context, and review rationales display their stored language;
++the interface does not translate interaction content.
++
+ ## Setup
+ 
+ ```sh
+diff --git a/frontend/src/components/admin/AdminLayout.vue b/frontend/src/components/admin/AdminLayout.vue
+index 4b18e10..ceb4f9a 100644
+--- a/frontend/src/components/admin/AdminLayout.vue
++++ b/frontend/src/components/admin/AdminLayout.vue
+@@ -14,22 +14,22 @@ const SECTIONS = [
+   {
+     items: [
+       {
+-        label: 'Monitoramento',
++        label: 'Monitoring',
+         icon: 'mdi-radar',
+         to: { name: 'admin-monitoring' },
+       },
+     ],
+   },
+   {
+-    label: 'Curadoria',
++    label: 'Curation',
+     items: [
+       {
+-        label: 'Amostragem',
++        label: 'Sampling',
+         icon: 'mdi-scale-balance',
+         to: { name: 'curation-sampling' },
+       },
+       {
+-        label: 'Defeitos',
++        label: 'Defects',
+         icon: 'mdi-bug-outline',
+         to: { name: 'curation-defects' },
+       },
+@@ -46,9 +46,9 @@ watch(mdAndDown, isCompact => {
+ </script>
+ 
+ <template>
+-  <v-app-bar :height="64" flat class="topbar">
++  <v-app-bar :height="64" flat class="topbar" lang="en">
+     <v-app-bar-nav-icon
+-      :aria-label="drawer ? 'Ocultar menu' : 'Mostrar menu'"
++      :aria-label="drawer ? 'Hide menu' : 'Show menu'"
+       :aria-expanded="drawer"
+       @click="drawer = !drawer"
+     />
+@@ -66,7 +66,7 @@ watch(mdAndDown, isCompact => {
+       prepend-icon="mdi-message-text-outline"
+       :to="{ name: 'home' }"
+     >
+-      Abrir o chat
++      Open chat
+     </v-btn>
+   </v-app-bar>
+ 
+@@ -75,6 +75,7 @@ watch(mdAndDown, isCompact => {
+     :temporary="mdAndDown"
+     width="248"
+     class="drawer"
++    lang="en"
+   >
+     <v-list density="compact" nav>
+       <template v-for="(section, index) in SECTIONS" :key="index">
+@@ -94,7 +95,7 @@ watch(mdAndDown, isCompact => {
+     </v-list>
+   </v-navigation-drawer>
+ 
+-  <v-main class="main">
++  <v-main class="main" lang="en">
+     <div class="frame">
+       <RouterView />
+     </div>
+diff --git a/frontend/src/components/curation/ReviewSubject.vue b/frontend/src/components/curation/ReviewSubject.vue
+index 3476a3e..fdbfd10 100644
+--- a/frontend/src/components/curation/ReviewSubject.vue
++++ b/frontend/src/components/curation/ReviewSubject.vue
+@@ -17,8 +17,8 @@ const priorTurns = computed(() =>
+ const hasThread = computed(() => priorTurns.value.length > 0)
+ const historyLabel = computed(() =>
+   priorTurns.value.length === 1
+-    ? '1 turno anterior'
+-    : `${priorTurns.value.length} turnos anteriores`,
++    ? '1 previous turn'
++    : `${priorTurns.value.length} previous turns`,
+ )
+ const score = computed(() =>
+   props.item.top_score === null ? '—' : props.item.top_score.toFixed(3),
+@@ -29,7 +29,7 @@ const hasSignals = computed(() => props.item.signals.length > 0)
+ <template>
+   <div class="subject">
+     <section v-if="hasThread" class="subject__history">
+-      <h3 class="subject__history-title">Conversa até aqui · {{ historyLabel }}</h3>
++      <h3 class="subject__history-title">Conversation so far · {{ historyLabel }}</h3>
+       <div
+         v-for="turn in priorTurns"
+         :key="turn.turn_index"
+@@ -40,7 +40,7 @@ const hasSignals = computed(() => props.item.signals.length > 0)
+       </div>
+     </section>
+ 
+-    <p v-if="hasThread" class="subject__label">Turno em avaliação</p>
++    <p v-if="hasThread" class="subject__label">Turn under review</p>
+ 
+     <div class="subject__question">{{ item.question }}</div>
+ 
+@@ -48,16 +48,16 @@ const hasSignals = computed(() => props.item.signals.length > 0)
+ 
+     <dl class="subject__meta">
+       <div><dt>score</dt><dd>{{ score }}</dd></div>
+-      <div><dt>latência</dt><dd>{{ item.latency_ms }} ms</dd></div>
++      <div><dt>latency</dt><dd>{{ item.latency_ms }} ms</dd></div>
+       <div><dt>template</dt><dd>{{ item.template_name }}</dd></div>
+       <div><dt>corpus</dt><dd>{{ item.corpus_version }}</dd></div>
+-      <div><dt>turno</dt><dd>{{ item.turn_index + 1 }}</dd></div>
++      <div><dt>turn</dt><dd>{{ item.turn_index + 1 }}</dd></div>
+     </dl>
+ 
+     <v-expansion-panels variant="accordion" class="subject__panels">
+       <v-expansion-panel elevation="0">
+         <v-expansion-panel-title>
+-          Contexto recuperado ({{ item.retrieval_context.length }})
++          Retrieved context ({{ item.retrieval_context.length }})
+         </v-expansion-panel-title>
+         <v-expansion-panel-text>
+           <ol class="subject__chunks">
+@@ -75,7 +75,7 @@ const hasSignals = computed(() => props.item.signals.length > 0)
+     <!-- Absent when nothing fired: stating the absence anchors the
+          verdict on unflagged items. -->
+     <div v-if="hasSignals" class="subject__signals">
+-      <h3 class="subject__signals-title">Problema detectado</h3>
++      <h3 class="subject__signals-title">Detected signals</h3>
+ 
+       <ul class="subject__findings">
+         <li v-for="signal in item.signals" :key="signal.type">
+@@ -98,7 +98,7 @@ const hasSignals = computed(() => props.item.signals.length > 0)
+           label
+           :prepend-icon="entry.rating > 0 ? 'mdi-thumb-up' : 'mdi-thumb-down'"
+         >
+-          {{ entry.comment || (entry.rating > 0 ? 'positivo' : 'negativo') }}
++          {{ entry.comment || (entry.rating > 0 ? 'positive' : 'negative') }}
+         </v-chip>
+       </div>
+     </div>
+diff --git a/frontend/src/components/curation/__tests__/ReviewSubject.spec.js b/frontend/src/components/curation/__tests__/ReviewSubject.spec.js
+index 1acc950..e1c3b20 100644
+--- a/frontend/src/components/curation/__tests__/ReviewSubject.spec.js
++++ b/frontend/src/components/curation/__tests__/ReviewSubject.spec.js
+@@ -67,15 +67,15 @@ describe('ReviewSubject history', () => {
+     expect(history.exists()).toBe(true)
+     // Retrieval chunks stay collapsed; history must not be.
+     expect(history.element.closest('.v-expansion-panel')).toBeNull()
+-    expect(wrapper.find('.subject__label').text()).toBe('Turno em avaliação')
++    expect(wrapper.find('.subject__label').text()).toBe('Turn under review')
+   })
+ 
+   it('pluralises the turn count', () => {
+     expect(mount({ item: item(1) }).find('.subject__history-title').text()).toContain(
+-      '1 turno anterior',
++      '1 previous turn',
+     )
+     expect(mount({ item: item(2) }).find('.subject__history-title').text()).toContain(
+-      '2 turnos anteriores',
++      '2 previous turns',
+     )
+   })
+ 
+@@ -93,8 +93,8 @@ describe('ReviewSubject history', () => {
+     const wrapper = mount({ item: item(2) })
+ 
+     expect(wrapper.find('.subject__signals').exists()).toBe(true)
+-    expect(wrapper.text()).toContain('Problema detectado')
+-    expect(wrapper.text()).toContain('Retrieval fraco')
++    expect(wrapper.text()).toContain('Detected signals')
++    expect(wrapper.text()).toContain('Weak retrieval')
+     expect(wrapper.text()).not.toContain('Revelar sinais')
+   })
+ 
+@@ -110,8 +110,8 @@ describe('ReviewSubject history', () => {
+       }),
+     })
+ 
+-    expect(wrapper.text()).toContain('Número sem suporte')
+-    expect(wrapper.text()).toContain('Sem apoio no contexto: 2d6.')
++    expect(wrapper.text()).toContain('Unsupported number')
++    expect(wrapper.text()).toContain('Unsupported by context: 2d6.')
+   })
+ 
+   it('shows the category alone when the signal has no locatable detail', () => {
+@@ -127,7 +127,7 @@ describe('ReviewSubject history', () => {
+     const wrapper = mount({ item: item(2, { signals: [] }) })
+ 
+     expect(wrapper.find('.subject__signals').exists()).toBe(false)
+-    expect(wrapper.text()).not.toContain('Problema detectado')
++    expect(wrapper.text()).not.toContain('Detected signals')
+     // Announcing the absence would say the detectors consider this fine.
+     expect(wrapper.text()).not.toContain('Nenhum sinal')
+   })
+diff --git a/frontend/src/components/monitoring/BarList.vue b/frontend/src/components/monitoring/BarList.vue
+index caa4689..9b618ae 100644
+--- a/frontend/src/components/monitoring/BarList.vue
++++ b/frontend/src/components/monitoring/BarList.vue
+@@ -7,7 +7,7 @@ const props = defineProps({
+   // chart inert.
+   activeKey: { type: String, default: null },
+   selectable: { type: Boolean, default: false },
+-  emptyText: { type: String, default: 'Sem dados ainda.' },
++  emptyText: { type: String, default: 'No data yet.' },
+ })
+ 
+ const emit = defineEmits(['select'])
+diff --git a/frontend/src/components/monitoring/CandidateList.vue b/frontend/src/components/monitoring/CandidateList.vue
+index 9d7f504..cb598ae 100644
+--- a/frontend/src/components/monitoring/CandidateList.vue
++++ b/frontend/src/components/monitoring/CandidateList.vue
+@@ -16,7 +16,7 @@ function score(value) {
+ 
+ <template>
+   <p v-if="!candidates.length" class="cand__empty">
+-    Nenhuma interação sinalizada aguardando curadoria.
++    No flagged interactions awaiting review.
+   </p>
+ 
+   <v-expansion-panels v-else variant="accordion" class="cand">
+@@ -46,7 +46,7 @@ function score(value) {
+               label
+               :prepend-icon="ratingIcon(entry.rating)"
+             >
+-              {{ entry.comment || (entry.rating > 0 ? 'positivo' : 'negativo') }}
++              {{ entry.comment || (entry.rating > 0 ? 'positive' : 'negative') }}
+             </v-chip>
+           </div>
+         </div>
+@@ -55,17 +55,17 @@ function score(value) {
+       <v-expansion-panel-text>
+         <dl class="cand__meta">
+           <div><dt>score</dt><dd>{{ score(candidate.top_score) }}</dd></div>
+-          <div><dt>latência</dt><dd>{{ candidate.latency_ms }} ms</dd></div>
++          <div><dt>latency</dt><dd>{{ candidate.latency_ms }} ms</dd></div>
+           <div><dt>template</dt><dd>{{ candidate.template_name }}</dd></div>
+           <div><dt>corpus</dt><dd>{{ candidate.corpus_version }}</dd></div>
+-          <div><dt>origem</dt><dd>{{ candidate.source }}</dd></div>
++          <div><dt>source</dt><dd>{{ candidate.source }}</dd></div>
+         </dl>
+ 
+-        <h4 class="cand__section">Resposta</h4>
++        <h4 class="cand__section">Answer</h4>
+         <p class="cand__answer">{{ candidate.answer || '—' }}</p>
+ 
+         <h4 class="cand__section">
+-          Contexto recuperado ({{ candidate.retrieval_context.length }})
++          Retrieved context ({{ candidate.retrieval_context.length }})
+         </h4>
+         <ol class="cand__chunks">
+           <li v-for="(chunk, index) in candidate.retrieval_context" :key="index">
+@@ -73,7 +73,7 @@ function score(value) {
+           </li>
+         </ol>
+ 
+-        <h4 class="cand__section">Detalhes dos sinais</h4>
++        <h4 class="cand__section">Signal details</h4>
+         <pre class="cand__details">{{
+           JSON.stringify(
+             Object.fromEntries(
+diff --git a/frontend/src/components/monitoring/ChartNote.vue b/frontend/src/components/monitoring/ChartNote.vue
+index eb57815..195733f 100644
+--- a/frontend/src/components/monitoring/ChartNote.vue
++++ b/frontend/src/components/monitoring/ChartNote.vue
+@@ -2,7 +2,7 @@
+ import { ref } from 'vue'
+ 
+ defineProps({
+-  label: { type: String, default: 'Como ler' },
++  label: { type: String, default: 'How to read' },
+ })
+ 
+ // Collapsed by default: the panel has to stay scannable for someone who
+@@ -22,7 +22,7 @@ const open = ref(false)
+         :icon="open ? 'mdi-chevron-up' : 'mdi-help-circle-outline'"
+         size="14"
+       />
+-      {{ open ? 'Fechar' : label }}
++      {{ open ? 'Close' : label }}
+     </button>
+ 
+     <div v-if="open" class="note__body">
+diff --git a/frontend/src/components/monitoring/ScoreHistogram.vue b/frontend/src/components/monitoring/ScoreHistogram.vue
+index 642c183..356de1f 100644
+--- a/frontend/src/components/monitoring/ScoreHistogram.vue
++++ b/frontend/src/components/monitoring/ScoreHistogram.vue
+@@ -102,7 +102,7 @@ const format = value => value.toFixed(3)
+ 
+ <template>
+   <p v-if="!hasBins" class="hist__empty">
+-    Nenhum score de retrieval registrado ainda.
++    No retrieval scores recorded yet.
+   </p>
+ 
+   <div v-else class="hist">
+@@ -132,7 +132,7 @@ const format = value => value.toFixed(3)
+         >
+           {{ format(bin.lo) }}–{{ format(bin.hi) }}
+           <strong>{{ bin.count }}</strong>
+-          {{ bin.count === 1 ? 'interação' : 'interações' }}
++          {{ bin.count === 1 ? 'interaction' : 'interactions' }}
+         </span>
+       </div>
+ 
+@@ -145,22 +145,20 @@ const format = value => value.toFixed(3)
+           class="hist__threshold-label"
+           :class="{ 'hist__threshold-label--flipped': labelFlipped }"
+         >
+-          limiar {{ threshold }}
++          threshold {{ threshold }}
+         </span>
+       </div>
+     </div>
+ 
+     <div class="hist__axis">
+       <span>{{ format(domain.min) }}</span>
+-      <span>score do melhor chunk</span>
++      <span>highest chunk score</span>
+       <span>{{ format(domain.max) }}</span>
+     </div>
+ 
+     <p v-if="allBelow" class="hist__note">
+       <v-icon icon="mdi-alert-outline" size="14" />
+-      Todos os {{ count }} scores estão abaixo do limiar, então
+-      <code>weak_retrieval</code> dispara em 100% do tráfego — é uma constante,
+-      não um sinal.
++      All {{ count }} scores are below the threshold, so <code>weak_retrieval</code> flags every scored interaction.
+     </p>
+   </div>
+ </template>
+diff --git a/frontend/src/components/monitoring/__tests__/charts.spec.js b/frontend/src/components/monitoring/__tests__/charts.spec.js
+index 078dbbc..4cd5887 100644
+--- a/frontend/src/components/monitoring/__tests__/charts.spec.js
++++ b/frontend/src/components/monitoring/__tests__/charts.spec.js
+@@ -14,7 +14,7 @@ const mount = (component, options = {}) =>
+   })
+ 
+ const rows = [
+-  { key: 'weak_retrieval', label: 'Retrieval fraco', value: 5 },
++  { key: 'weak_retrieval', label: 'Weak retrieval', value: 5 },
+   { key: 'refusal_or_hedge', label: 'Recusa', value: 3 },
+   { key: 'user_negative_feedback', label: 'Negativa', value: 2 },
+ ]
+@@ -97,7 +97,7 @@ describe('ScoreHistogram', () => {
+       props: { bins, threshold: 0.7, belowThreshold: 5, count: 5 },
+     })
+ 
+-    expect(wrapper.text()).toContain('100% do tráfego')
++    expect(wrapper.text()).toContain('flags every scored interaction')
+   })
+ 
+   it('stays quiet when scores straddle the threshold', () => {
+@@ -105,7 +105,7 @@ describe('ScoreHistogram', () => {
+       props: { bins, threshold: 0.6, belowThreshold: 2, count: 5 },
+     })
+ 
+-    expect(wrapper.text()).not.toContain('100% do tráfego')
++    expect(wrapper.text()).not.toContain('flags every scored interaction')
+   })
+ 
+   it('gives a single-valued distribution a visible column', () => {
+@@ -130,7 +130,7 @@ describe('ScoreHistogram', () => {
+     })
+ 
+     expect(wrapper.find('.hist').exists()).toBe(false)
+-    expect(wrapper.text()).toContain('Nenhum score')
++    expect(wrapper.text()).toContain('No retrieval scores')
+   })
+ })
+ 
+@@ -215,7 +215,7 @@ describe('ScoreHistogram readability', () => {
+     const readout = wrapper.find('.hist__readout')
+     expect(readout.exists()).toBe(true)
+     expect(readout.text()).toContain('2')
+-    expect(readout.text()).toContain('interações')
++    expect(readout.text()).toContain('interactions')
+   })
+ 
+   it('hides the readout again on leave', async () => {
+@@ -240,7 +240,7 @@ describe('ScoreHistogram readability', () => {
+ 
+     await wrapper.find('.hist__col').trigger('mouseenter')
+ 
+-    expect(wrapper.find('.hist__readout').text()).toContain('interação')
++    expect(wrapper.find('.hist__readout').text()).toContain('interaction')
+   })
+ 
+   it('pins the readout inward at the edges so it cannot overflow', async () => {
+diff --git a/frontend/src/composables/__tests__/useDefects.spec.js b/frontend/src/composables/__tests__/useDefects.spec.js
+index be3574b..675303b 100644
+--- a/frontend/src/composables/__tests__/useDefects.spec.js
++++ b/frontend/src/composables/__tests__/useDefects.spec.js
+@@ -76,6 +76,15 @@ describe('useDefects', () => {
+     expect(d.blindSpotShare.value).toBe(33)
+   })
+ 
++  it('translates the empty signature without changing its filter key', async () => {
++    const d = await loaded()
++    const group = d.groups.value.find((g) => g.key === '(nenhum sinal)')
++
++    expect(group.label).toBe('(no signals)')
++    d.filterBy(group.key)
++    expect(d.visible.value.map((item) => item.interaction_id)).toEqual(['3'])
++  })
++
+   it('filters the list by signature and toggles off again', async () => {
+     const d = await loaded()
+ 
+diff --git a/frontend/src/composables/__tests__/useMonitoring.spec.js b/frontend/src/composables/__tests__/useMonitoring.spec.js
+index 751aace..14e6925 100644
+--- a/frontend/src/composables/__tests__/useMonitoring.spec.js
++++ b/frontend/src/composables/__tests__/useMonitoring.spec.js
+@@ -6,7 +6,7 @@ const signal = (type, details) => ({ type, details })
+ 
+ describe('signalLabel', () => {
+   it('translates a known signal type', () => {
+-    expect(signalLabel('weak_retrieval')).toBe('Retrieval fraco')
++    expect(signalLabel('weak_retrieval')).toBe('Weak retrieval')
+   })
+ 
+   it('falls back to the raw type', () => {
+@@ -24,7 +24,7 @@ describe('signalDetail', () => {
+       }),
+     )
+ 
+-    expect(text).toBe('Melhor trecho 0.63, abaixo do limite 0.70 (4 trechos).')
++    expect(text).toBe('Best chunk 0.63, below threshold 0.70 (4 chunks).')
+   })
+ 
+   it('reports retrieval that returned nothing', () => {
+@@ -32,7 +32,7 @@ describe('signalDetail', () => {
+       signal('weak_retrieval', { reason: 'no chunks retrieved', threshold: 0.7 }),
+     )
+ 
+-    expect(text).toBe('Nenhum trecho recuperado.')
++    expect(text).toBe('No chunks retrieved.')
+   })
+ 
+   it('lists the exact values missing from context', () => {
+@@ -43,7 +43,7 @@ describe('signalDetail', () => {
+       }),
+     )
+ 
+-    expect(text).toBe('Sem apoio no contexto: 2d6, 1d8, 15.')
++    expect(text).toBe('Unsupported by context: 2d6, 1d8, 15.')
+   })
+ 
+   it('quotes the hedging phrases', () => {
+@@ -65,13 +65,13 @@ describe('signalDetail', () => {
+       }),
+     )
+ 
+-    expect(text).toBe('Não termina com “Free Rules (2024)”.')
++    expect(text).toBe('Does not end with “Free Rules (2024)”.')
+   })
+ 
+   it('reports an empty answer', () => {
+     expect(
+       signalDetail(signal('format_guardrail_violation', { reason: 'empty answer' })),
+-    ).toBe('Resposta vazia.')
++    ).toBe('Empty answer.')
+   })
+ 
+   it('shows which earlier question was repeated', () => {
+@@ -83,7 +83,7 @@ describe('signalDetail', () => {
+       }),
+     )
+ 
+-    expect(text).toBe('83% semelhante a “Quanto dano causa bola de fogo?”.')
++    expect(text).toBe('83% similar to “Quanto dano causa bola de fogo?”.')
+   })
+ 
+   it('does not repeat the comment already shown as feedback', () => {
+@@ -91,7 +91,7 @@ describe('signalDetail', () => {
+       signal('user_negative_feedback', { rating: -1, comment: 'não cobriu' }),
+     )
+ 
+-    expect(text).toBe('O usuário avaliou esta resposta como ruim.')
++    expect(text).toBe('The user rated this answer negatively.')
+     expect(text).not.toContain('não cobriu')
+   })
+ 
+diff --git a/frontend/src/composables/useCuration.js b/frontend/src/composables/useCuration.js
+index a023854..f5835cf 100644
+--- a/frontend/src/composables/useCuration.js
++++ b/frontend/src/composables/useCuration.js
+@@ -86,7 +86,7 @@ export function useCuration() {
+       resetTurn()
+       persist()
+     } catch (failure) {
+-      error.value = toErrorMessage(failure)
++      error.value = toErrorMessage(failure, 'en')
+       sample.value = []
+     } finally {
+       isLoading.value = false
+@@ -135,7 +135,7 @@ export function useCuration() {
+       resetTurn()
+       persist()
+     } catch (failure) {
+-      error.value = toErrorMessage(failure)
++      error.value = toErrorMessage(failure, 'en')
+     } finally {
+       isSaving.value = false
+     }
+diff --git a/frontend/src/composables/useDefects.js b/frontend/src/composables/useDefects.js
+index 3277604..ca7396d 100644
+--- a/frontend/src/composables/useDefects.js
++++ b/frontend/src/composables/useDefects.js
+@@ -2,6 +2,10 @@ import { computed, ref } from 'vue'
+ 
+ import { fetchDefects, toErrorMessage } from '@/services/api'
+ 
++// Keep the backend signature as the filter key; translate only its label.
++export const signatureLabel = (signature) =>
++  signature === '(nenhum sinal)' ? '(no signals)' : signature
++
+ export function useDefects() {
+   const defects = ref([])
+   const summary = ref(null)
+@@ -13,7 +17,7 @@ export function useDefects() {
+   const groups = computed(() => {
+     const counts = summary.value?.by_signature ?? {}
+     return Object.entries(counts)
+-      .map(([key, value]) => ({ key, label: key, value }))
++      .map(([key, value]) => ({ key, label: signatureLabel(key), value }))
+       .sort((a, b) => b.value - a.value)
+   })
+ 
+@@ -37,7 +41,7 @@ export function useDefects() {
+       defects.value = payload.defects
+       summary.value = payload.summary
+     } catch (failure) {
+-      error.value = toErrorMessage(failure)
++      error.value = toErrorMessage(failure, 'en')
+       defects.value = []
+       summary.value = null
+     } finally {
+diff --git a/frontend/src/composables/useMonitoring.js b/frontend/src/composables/useMonitoring.js
+index 103f0bd..590bd11 100644
+--- a/frontend/src/composables/useMonitoring.js
++++ b/frontend/src/composables/useMonitoring.js
+@@ -4,12 +4,12 @@ import { fetchMonitoringSummary, toErrorMessage } from '@/services/api'
+ 
+ /** Human labels for the signal types the detectors emit. */
+ const SIGNAL_LABELS = {
+-  weak_retrieval: 'Retrieval fraco',
+-  unsupported_claim: 'Número sem suporte',
+-  refusal_or_hedge: 'Recusa / ressalva',
+-  format_guardrail_violation: 'Formato fora do padrão',
+-  repeated_question: 'Pergunta repetida',
+-  user_negative_feedback: 'Avaliação negativa',
++  weak_retrieval: 'Weak retrieval',
++  unsupported_claim: 'Unsupported number',
++  refusal_or_hedge: 'Refusal / hedge',
++  format_guardrail_violation: 'Format mismatch',
++  repeated_question: 'Repeated question',
++  user_negative_feedback: 'Negative feedback',
+ }
+ 
+ const round2 = (value) =>
+@@ -26,10 +26,10 @@ export function signalDetail(signal) {
+ 
+   switch (signal?.type) {
+     case 'weak_retrieval':
+-      if (details.reason) return 'Nenhum trecho recuperado.'
++      if (details.reason) return 'No chunks retrieved.'
+       return (
+-        `Melhor trecho ${round2(details.top_score)}, abaixo do limite ` +
+-        `${round2(details.threshold)} (${details.chunk_count ?? 0} trechos).`
++        `Best chunk ${round2(details.top_score)}, below threshold ` +
++        `${round2(details.threshold)} (${details.chunk_count ?? 0} chunks).`
+       )
+ 
+     case 'unsupported_claim': {
+@@ -38,25 +38,25 @@ export function signalDetail(signal) {
+         ...(details.unsupported_dcs ?? []),
+       ]
+       if (!values.length) return ''
+-      return `Sem apoio no contexto: ${values.join(', ')}.`
++      return `Unsupported by context: ${values.join(', ')}.`
+     }
+ 
+     case 'refusal_or_hedge':
+       if (!details.matches?.length) return ''
+-      return `Ressalvas na resposta: ${quoted(details.matches)}.`
++      return `Hedges in the answer: ${quoted(details.matches)}.`
+ 
+     case 'format_guardrail_violation':
+-      if (details.reason) return 'Resposta vazia.'
+-      return `Não termina com “${details.required_closing}”.`
++      if (details.reason) return 'Empty answer.'
++      return `Does not end with “${details.required_closing}”.`
+ 
+     case 'repeated_question': {
+       const share = Math.round((details.similarity ?? 0) * 100)
+       if (!details.prior_question) return ''
+-      return `${share}% semelhante a “${details.prior_question}”.`
++      return `${share}% similar to “${details.prior_question}”.`
+     }
+ 
+     case 'user_negative_feedback':
+-      return 'O usuário avaliou esta resposta como ruim.'
++      return 'The user rated this answer negatively.'
+ 
+     default:
+       return ''
+@@ -102,7 +102,7 @@ export function useMonitoring() {
+     try {
+       summary.value = await fetchMonitoringSummary()
+     } catch (failure) {
+-      error.value = toErrorMessage(failure)
++      error.value = toErrorMessage(failure, 'en')
+     } finally {
+       isLoading.value = false
+     }
+diff --git a/frontend/src/services/api.js b/frontend/src/services/api.js
+index 00fe610..21fc9bf 100644
+--- a/frontend/src/services/api.js
++++ b/frontend/src/services/api.js
+@@ -15,19 +15,26 @@ const client = axios.create({
+  * The backend replies in camelCase (pydantic `to_camel` aliases), so
+  * request bodies are sent under those alias names too.
+  */
+-export function toErrorMessage(error) {
++export function toErrorMessage(error, language = 'pt') {
++  const english = language === 'en'
+   if (error?.code === 'ECONNABORTED') {
+-    return 'A consulta demorou demais para responder. Tente novamente.'
++    return english
++      ? 'The request took too long. Please try again.'
++      : 'A consulta demorou demais para responder. Tente novamente.'
+   }
+   if (error?.response) {
+     const detail = error.response.data?.detail
+     if (typeof detail === 'string') return detail
+-    return `O servidor respondeu com erro ${error.response.status}.`
++    return english
++      ? `The server returned error ${error.response.status}.`
++      : `O servidor respondeu com erro ${error.response.status}.`
+   }
+   if (error?.request) {
+-    return `Não foi possível falar com o servidor em ${baseURL}.`
++    return english
++      ? `Could not reach the server at ${baseURL}.`
++      : `Não foi possível falar com o servidor em ${baseURL}.`
+   }
+-  return error?.message || 'Erro inesperado.'
++  return error?.message || (english ? 'Unexpected error.' : 'Erro inesperado.')
+ }
+ 
+ export async function listChats() {
+diff --git a/frontend/src/views/CurationView.vue b/frontend/src/views/CurationView.vue
+index c4b2d23..b70aab7 100644
+--- a/frontend/src/views/CurationView.vue
++++ b/frontend/src/views/CurationView.vue
+@@ -58,8 +58,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+ <template>
+   <div>
+     <PageHeader
+-      title="Curadoria · Amostragem"
+-      subtitle="Amostra estratificada: metade sinalizada, metade não."
++      title="Curation · Sampling"
++      subtitle="Stratified sample: half flagged, half unflagged."
+     >
+       <template #actions>
+         <span v-if="sample.length" class="progress">
+@@ -71,7 +71,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+           :loading="isLoading"
+           @click="draw()"
+         >
+-          Nova amostra
++          New sample
+         </v-btn>
+       </template>
+     </PageHeader>
+@@ -88,37 +88,37 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+ 
+     <section class="metrics">
+       <div class="metric">
+-        <span class="metric__label">Nesta amostra</span>
++        <span class="metric__label">In this sample</span>
+         <span class="metric__value">
+-          {{ Math.min(index + 1, sample.length) }} de {{ sample.length }}
++          {{ Math.min(index + 1, sample.length) }} of {{ sample.length }}
+         </span>
+         <span class="metric__hint">
+-          amostra estratificada: metade sinalizada, metade não
++          stratified sample: half flagged, half unflagged
+         </span>
+       </div>
+       <div class="metric">
+-        <span class="metric__label">Já julgadas</span>
++        <span class="metric__label">Reviewed</span>
+         <span class="metric__value">{{ reviewedCount }}</span>
+         <span class="metric__hint">
+-          revisar uma amostra basta — não é preciso julgar toda a base
++          review a sample — you do not need to judge every interaction
+         </span>
+       </div>
+     </section>
+ 
+     <v-card v-if="isLoading" flat class="panel panel--quiet">
+       <v-progress-circular indeterminate size="22" />
+-      <span>Sorteando amostra…</span>
++      <span>Drawing a sample…</span>
+     </v-card>
+ 
+     <v-card v-else-if="isDone" flat class="panel panel--quiet">
+       <v-icon icon="mdi-check-circle-outline" size="22" color="primary" />
+-      <span>Amostra revisada. Sorteie outra para continuar.</span>
++      <span>Sample reviewed. Draw another to continue.</span>
+     </v-card>
+ 
+     <v-card v-else-if="!current" flat class="panel panel--quiet">
+       <v-icon icon="mdi-inbox-outline" size="22" />
+       <span>
+-        Nada para revisar. Gere tráfego com
++        Nothing to review. Generate traffic with
+         <code>scripts/generate_traffic.py</code>.
+       </span>
+     </v-card>
+@@ -130,7 +130,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+ 
+       <v-textarea
+         v-model="rationale"
+-        label="Justificativa (opcional)"
++        label="Rationale (optional)"
+         rows="2"
+         auto-grow
+         class="mt-4"
+@@ -143,7 +143,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+           prepend-icon="mdi-bug-outline"
+           @click="judge(VERDICT_DEFECT)"
+         >
+-          {{ hasSignals ? 'Aceitar' : 'Tem defeito' }}
++          {{ hasSignals ? 'Confirm defect' : 'Has a defect' }}
+           <kbd class="kbd">d</kbd>
+         </v-btn>
+         <v-btn
+@@ -152,20 +152,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+           :prepend-icon="hasSignals ? 'mdi-close' : 'mdi-check'"
+           @click="judge(VERDICT_NOISE)"
+         >
+-          {{ hasSignals ? 'Rejeitar' : 'Está correta' }}
++          {{ hasSignals ? 'Dismiss signal' : 'No defect' }}
+           <kbd class="kbd">n</kbd>
+         </v-btn>
+         <v-spacer />
+         <v-btn variant="text" @click="skip">
+-          Pular <kbd class="kbd">s</kbd>
++          Skip <kbd class="kbd">s</kbd>
+         </v-btn>
+       </div>
+ 
+       <p class="hint">
+         {{
+           hasSignals
+-            ? 'Aceitar confirma que o problema apontado é real; rejeitar marca o sinal como falso positivo.'
+-            : 'Nenhum detector marcou esta interação — julgue a resposta pelo seu conteúdo.'
++            ? 'Confirm defect records a real problem; dismiss signal marks it as a false positive.'
++            : 'No detector flagged this interaction — judge the answer by its content.'
+         }}
+       </p>
+     </template>
+diff --git a/frontend/src/views/DefectsView.vue b/frontend/src/views/DefectsView.vue
+index 7d823c9..84e70d6 100644
+--- a/frontend/src/views/DefectsView.vue
++++ b/frontend/src/views/DefectsView.vue
+@@ -6,7 +6,7 @@ import BarList from '@/components/monitoring/BarList.vue'
+ import ChartNote from '@/components/monitoring/ChartNote.vue'
+ import StatTile from '@/components/monitoring/StatTile.vue'
+ import { signalLabel } from '@/composables/useMonitoring'
+-import { useDefects } from '@/composables/useDefects'
++import { signatureLabel, useDefects } from '@/composables/useDefects'
+ 
+ const {
+   summary,
+@@ -30,8 +30,8 @@ function score(value) {
+ <template>
+   <div class="viz">
+     <PageHeader
+-      title="Defeitos confirmados"
+-      subtitle="Interações que uma revisão humana julgou defeituosas."
++      title="Confirmed defects"
++      subtitle="Interactions judged defective during human review."
+     >
+       <template #actions>
+         <v-btn
+@@ -40,7 +40,7 @@ function score(value) {
+           :loading="isLoading"
+           @click="load"
+         >
+-          Atualizar
++          Refresh
+         </v-btn>
+       </template>
+     </PageHeader>
+@@ -62,62 +62,56 @@ function score(value) {
+       density="comfortable"
+       class="mb-5"
+     >
+-      Nenhum defeito confirmado ainda. Julgue interações em
+-      <RouterLink :to="{ name: 'curation-sampling' }">Curadoria</RouterLink>.
++      No defects confirmed yet. Review interactions in
++      <RouterLink :to="{ name: 'curation-sampling' }">Curation</RouterLink>.
+     </v-alert>
+ 
+     <section class="tiles">
+       <StatTile
+-        label="Defeitos"
++        label="Defects"
+         icon="mdi-bug-outline"
+         :value="summary?.total ?? 0"
+-        hint="confirmados por revisão humana"
++        hint="confirmed by human review"
+       />
+       <StatTile
+-        label="Pontos cegos"
++        label="Blind spots"
+         icon="mdi-eye-off-outline"
+         :value="summary?.missed_by_detectors ?? 0"
+-        :hint="`${blindSpotShare}% dos defeitos sem nenhum sinal`"
++        :hint="`${blindSpotShare}% of defects had no signals`"
+       />
+       <StatTile
+-        label="Já viraram teste"
++        label="Promoted to tests"
+         icon="mdi-shield-check-outline"
+         :value="summary?.promoted ?? 0"
+-        hint="promovidos para o dataset de regressão"
++        hint="marked as promoted to the regression dataset"
+       />
+     </section>
+ 
+     <section class="panels">
+       <v-card flat class="panel">
+-        <h2 class="panel__title">Defeitos por assinatura de sinais</h2>
++        <h2 class="panel__title">Defects by signal signature</h2>
+         <p class="panel__sub">
+-          Quais detectores marcaram cada defeito. Vários defeitos com a mesma
+-          assinatura são uma causa comum, não coincidência. Clique para filtrar.
++          Which detectors flagged each defect. Shared signatures can suggest a common cause. Click a group to filter.
+         </p>
+         <ChartNote>
+           <p>
+-            A assinatura é o conjunto de detectores que dispararam naquela
+-            interação. Ela agrupa os defeitos por sintoma, e o sintoma costuma
+-            indicar onde está o conserto.
++            A signature is the set of detectors triggered by an interaction. It groups defects by symptom to help investigate possible fixes.
+           </p>
+           <dl>
+-            <dt>(nenhum sinal)</dt>
++            <dt>(no signals)</dt>
+             <dd>
+-              ponto cego: nenhum detector marcou. Ajustar os detectores
+-              existentes não acharia estes casos — eles pedem um detector novo.
++              a blind spot: no detector flagged the interaction. Inspect these cases to identify gaps in detection.
+             </dd>
+           </dl>
+           <p class="note__warn">
+-            Só aparecem interações já julgadas por uma pessoa, então o total
+-            depende de quanto foi revisado — não é a quantidade de defeitos que
+-            existe.
++            Only interactions reviewed by a person appear here. The total depends on review coverage and does not measure all existing defects.
+           </p>
+         </ChartNote>
+         <BarList
+           :rows="groups"
+           :active-key="signatureFilter"
+           selectable
+-          empty-text="Nenhum defeito confirmado ainda."
++          empty-text="No defects confirmed yet."
+           @select="filterBy"
+         />
+       </v-card>
+@@ -126,7 +120,7 @@ function score(value) {
+     <section>
+       <div class="queue__head">
+         <h2 class="panel__title">
+-          Perguntas com defeito
++          Defective answers
+           <span class="queue__count">{{ visible.length }}</span>
+         </h2>
+         <v-chip
+@@ -136,7 +130,7 @@ function score(value) {
+           closable
+           @click:close="filterBy(signatureFilter)"
+         >
+-          {{ signatureFilter }}
++          {{ signatureLabel(signatureFilter) }}
+         </v-chip>
+       </div>
+ 
+@@ -162,7 +156,7 @@ function score(value) {
+                   label
+                   prepend-icon="mdi-eye-off-outline"
+                 >
+-                  ponto cego
++                  blind spot
+                 </v-chip>
+                 <v-chip
+                   v-for="signal in defect.signals"
+@@ -201,21 +195,21 @@ function score(value) {
+                 <dd>{{ defect.corpus_version }}</dd>
+               </div>
+               <div>
+-                <dt>modelo</dt>
++                <dt>model</dt>
+                 <dd>{{ defect.model }}</dd>
+               </div>
+             </dl>
+ 
+-            <h4 class="section">Resposta com defeito</h4>
++            <h4 class="section">Defective answer</h4>
+             <p class="answer">{{ defect.answer || '—' }}</p>
+ 
+             <template v-if="defect.rationale">
+-              <h4 class="section">Diagnóstico do revisor</h4>
++              <h4 class="section">Reviewer rationale</h4>
+               <p class="answer">{{ defect.rationale }}</p>
+             </template>
+ 
+             <h4 class="section">
+-              Contexto recuperado ({{ defect.retrieval_context.length }})
++              Retrieved context ({{ defect.retrieval_context.length }})
+             </h4>
+             <ol class="chunks">
+               <li
+@@ -227,9 +221,7 @@ function score(value) {
+             </ol>
+ 
+             <p class="next">
+-              Compare a resposta com o contexto: se a informação correta está
+-              nos trechos, o problema é de geração (prompt); se não está, é de
+-              retrieval ou de cobertura do corpus.
++              Compare the answer with its context. If the needed information was retrieved, investigate how the answer used it. Otherwise, investigate retrieval and corpus coverage.
+             </p>
+           </v-expansion-panel-text>
+         </v-expansion-panel>
+diff --git a/frontend/src/views/MonitoringView.vue b/frontend/src/views/MonitoringView.vue
+index fcdd3d1..3572780 100644
+--- a/frontend/src/views/MonitoringView.vue
++++ b/frontend/src/views/MonitoringView.vue
+@@ -25,8 +25,8 @@ onMounted(load)
+ <template>
+   <div class="viz">
+     <PageHeader
+-      title="Monitoramento"
+-      subtitle="O que a produção fez, e o que os detectores acharam estranho."
++      title="Monitoring"
++      subtitle="Recorded interactions and signals raised by detectors."
+     >
+       <template #actions>
+         <v-btn
+@@ -35,7 +35,7 @@ onMounted(load)
+           :loading="isLoading"
+           @click="load"
+         >
+-          Atualizar
++          Refresh
+         </v-btn>
+       </template>
+     </PageHeader>
+@@ -57,101 +57,87 @@ onMounted(load)
+       density="comfortable"
+       class="mb-6"
+     >
+-      Nenhuma interação registrada ainda. Converse com o assistente, ou popule a
+-      base com
++      No interactions recorded yet. Use the assistant or generate traffic with
+       <code>python scripts/generate_traffic.py</code>.
+     </v-alert>
+ 
+     <section class="tiles">
+       <StatTile
+-        label="Interações"
++        label="Interactions"
+         icon="mdi-message-text-outline"
+         :value="summary?.interactions ?? 0"
+-        :hint="`p50 ${summary?.latency_ms?.p50 ?? 0} ms · máx ${
++        :hint="`p50 ${summary?.latency_ms?.p50 ?? 0} ms · max ${
+           summary?.latency_ms?.max ?? 0
+         } ms`"
+       />
+       <StatTile
+-        label="Sinalizadas"
++        label="Flagged"
+         icon="mdi-flag-outline"
+         :value="summary?.flagged_interactions ?? 0"
+-        :hint="`${flaggedShare}% do tráfego`"
++        :hint="`${flaggedShare}% of traffic`"
+       />
+       <StatTile
+-        label="Aguardando curadoria"
++        label="Awaiting review"
+         icon="mdi-inbox-arrow-down-outline"
+         :value="summary?.pending_candidates ?? 0"
+-        :hint="`${summary?.reviewed_interactions ?? 0} já revisadas`"
++        :hint="`${summary?.reviewed_interactions ?? 0} already reviewed`"
+       />
+       <StatTile
+-        label="Avaliações"
++        label="User feedback"
+         icon="mdi-thumbs-up-down-outline"
+         :value="
+           (summary?.feedback?.positive ?? 0) +
+           (summary?.feedback?.negative ?? 0)
+         "
+-        :hint="`${summary?.feedback?.negative ?? 0} negativas · ${
++        :hint="`${summary?.feedback?.negative ?? 0} negative · ${
+           summary?.feedback?.positive ?? 0
+-        } positivas`"
++        } positive`"
+       />
+     </section>
+ 
+     <section class="panels">
+       <v-card flat class="panel">
+-        <h2 class="panel__title">Sinais por tipo</h2>
+-        <p class="panel__sub">Quantas vezes cada detector disparou.</p>
++        <h2 class="panel__title">Signals by type</h2>
++        <p class="panel__sub">How often each detector raised a signal.</p>
+         <ChartNote>
+           <p>
+-            Conta <strong>sinais</strong>, não interações: uma mesma resposta
+-            pode disparar vários detectores, então a soma aqui passa do número
+-            de interações sinalizadas.
++            Counts <strong>signals</strong>, not interactions: one answer may trigger several detectors, so this total can exceed the number of flagged interactions.
+           </p>
+           <p class="note__warn">
+-            Um sinal é uma <strong>suspeita</strong>, não um defeito. Esta etapa
+-            é calibrada para não deixar nada passar, e aceita errar para mais —
+-            separar ruído de defeito real é o trabalho da curadoria.
++            A signal is a <strong>suspicion</strong>, not a confirmed defect. Detectors favor broad coverage and may raise false positives. Curation separates noise from actual defects.
+           </p>
+         </ChartNote>
+         <BarList
+           :rows="signalRows"
+-          empty-text="Nenhum sinal levantado ainda."
++          empty-text="No signals raised yet."
+         />
+       </v-card>
+ 
+       <v-card flat class="panel">
+-        <h2 class="panel__title">Distribuição do score de retrieval</h2>
++        <h2 class="panel__title">Retrieval score distribution</h2>
+         <p class="panel__sub">
+-          Um score por interação — o melhor chunk que o retriever achou.
++          One score per interaction — the highest-scoring retrieved chunk.
+         </p>
+         <ChartNote>
+           <dl>
+-            <dt>Cada coluna</dt>
++            <dt>Each bar</dt>
+             <dd>
+-              uma faixa de score; o número em cima é quantas interações caíram
+-              nela.
++              a score range; the number above it counts interactions in that range.
+             </dd>
+-            <dt>O score</dt>
++            <dt>The score</dt>
+             <dd>
+-              semelhança de 0 a 1 entre a pergunta e o texto do chunk, calculada
+-              por embeddings. Cada resposta recupera 4 chunks e só o melhor
+-              entra aqui.
++              embedding similarity between the question and a retrieved chunk. Only the highest-scoring chunk for each interaction is included here.
+             </dd>
+-            <dt>A linha tracejada</dt>
++            <dt>The dashed line</dt>
+             <dd>
+-              o limiar do detector <code>weak_retrieval</code>: tudo à esquerda
+-              dela é sinalizado para curadoria.
++              the <code>weak_retrieval</code> threshold: interactions to its left are flagged for review.
+             </dd>
+           </dl>
+           <p style="margin-top: 8px">
+-            Serve para calibrar o limiar. O ideal é a linha cair num
+-            <strong>vale</strong> entre dois grupos. Se todas as colunas ficarem
+-            de um só lado, o detector dispara em todo o tráfego — é uma
+-            constante, não um sinal.
++            Use this distribution to inspect the threshold. A <strong>gap</strong> between groups may help distinguish them. If every score falls below the threshold, the detector flags all scored interactions.
+           </p>
+           <p class="note__warn">
+-            Score alto <strong>não</strong> quer dizer resposta boa: ele só diz
+-            que o retriever achou algo parecido, não que o modelo usou aquilo
+-            direito. Qualidade de resposta se vê em Defeitos.
++            A high score does <strong>not</strong> establish answer quality: it shows retrieval similarity, not whether the answer used the context correctly. Inspect reviewed failures in Defects.
+           </p>
+         </ChartNote>
+         <ScoreHistogram
+@@ -163,29 +149,26 @@ onMounted(load)
+       </v-card>
+ 
+       <v-card flat class="panel">
+-        <h2 class="panel__title">Origem do tráfego</h2>
++        <h2 class="panel__title">Traffic sources</h2>
+         <p class="panel__sub">
+-          Execuções de eval e tráfego sintético ficam marcados, não excluídos.
++          Evaluation runs and synthetic traffic are labeled and retained.
+         </p>
+         <ChartNote>
+           <dl>
+             <dt>production</dt>
+-            <dd>uso real, pelo chat.</dd>
++            <dd>actual use through the chat.</dd>
+             <dt>synthetic</dt>
+             <dd>
+-              gerado por <code>scripts/generate_traffic.py</code>, para a camada
+-              ter o que observar antes de existirem usuários.
++              demonstration traffic, such as interactions from <code>scripts/generate_traffic.py</code>.
+             </dd>
+             <dt>eval</dt>
+-            <dd>execuções da suíte de testes.</dd>
++            <dd>evaluation suite runs.</dd>
+           </dl>
+           <p style="margin-top: 8px">
+-            Marcados em vez de excluídos: assim é possível comparar a
+-            distribuição do que os testes exercitam com a do uso real, e ver o
+-            que os goldens não cobrem.
++            Keeping source labels allows comparison of evaluation traffic with actual use and helps identify gaps in the retained cases.
+           </p>
+         </ChartNote>
+-        <BarList :rows="sourceRows" empty-text="Sem tráfego registrado." />
++        <BarList :rows="sourceRows" empty-text="No traffic recorded." />
+       </v-card>
+     </section>
+   </div>

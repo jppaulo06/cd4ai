@@ -1,9 +1,10 @@
-# CD4AI — Regression Testing for AI-Enabled Systems
+# CD4AI: A Pattern for Continuous Evaluation of AI-Enabled Systems
 
 **Continuous Delivery for Artificial Intelligence (CD4AI)** is a software pattern
-for evolving AI-enabled systems through a feedback loop of **testing, monitoring,
-and curation**. Failures discovered during use become regression tests that guide
-future changes.
+for evolving AI-enabled systems through a feedback loop of **evaluation, monitoring,
+and curation**. Selected failures discovered during use become evaluation cases
+that guide future changes. Cases may document unresolved limitations, help assess
+proposed fixes, or protect established behavior against regressions.
 
 This repository describes the pattern and documents case studies, with executable
 examples where available. CD4AI is being developed and refined as part of a
@@ -13,7 +14,7 @@ capstone project at the University of São Paulo (USP).
 
 Support frequent delivery while preserving established behavior in AI-enabled
 systems. The pattern connects validation before deployment with learning from
-real-world interactions, allowing the regression suite to evolve with the product.
+real-world interactions, allowing the evaluation suite to evolve with the product.
 
 ## Motivation and problem
 
@@ -26,7 +27,7 @@ comprehensive evaluation dataset before each release can also delay feedback.
 suite cannot cover the situations that will emerge during use?**
 
 CD4AI addresses this problem by making observed failures a recurring source of
-regression tests. It applies to AI-enabled applications, including workflows and
+evaluation cases. It applies to AI-enabled applications, including workflows and
 agents, whose behavior is partly delegated to AI components.
 
 ## Forces
@@ -45,16 +46,24 @@ and review in a frequent delivery cycle.
 
 The pattern organizes that feedback into three stages.
 
-### 1. Testing
+### 1. Evaluation
 
 Run automated tests and evaluations as part of the delivery pipeline. The suite
-combines cases prepared for expected behavior with regression cases derived from
-previously observed failures. Its results inform whether a change is ready for
-deployment under the implementation's acceptance policy.
+combines cases prepared from requirements with cases derived from
+previously observed failures. Retaining a case does not imply that its defect
+has been fixed. Evaluation results inform whether a change is ready for
+deployment under the implementation's delivery policy.
 
 The team chooses the metrics, approval criteria, and treatment of critical
 failures according to the application. The pattern does not prescribe a numerical
 threshold or a particular evaluation framework.
+
+A failing case does not by itself establish a regression. Interpreting it requires
+evidence about previous behavior, compatible assessment criteria, and attention
+to variability. An unresolved problem may itself have originated in a regression.
+The delivery policy defines which outcomes prevent deployment and how other
+results remain visible and inform follow-up work. It can require all cases to
+pass or permit failures under stated conditions; separate datasets are optional.
 
 ### 2. Monitoring
 
@@ -71,21 +80,23 @@ signals did not flag.
 ### 3. Curation
 
 Review selected interactions to distinguish actual defects from noise and turn
-confirmed failures into useful regression cases. Curation may involve a person
-reading sampled conversations, an AI evaluator, or a combination of both.
+selected confirmed failures into reusable evaluation cases. Curation may involve
+a person reading sampled conversations, an AI evaluator, or a combination of both.
 
 The implementation determines what information to retain and how to prepare a
 test with an expected behavior and an evaluation criterion. This can be a manual
 engineering activity or an automated workflow. The resulting cases return to the
-testing stage, where they help validate fixes and detect future regressions.
+evaluation stage, where they help track limitations, assess fixes, and detect
+possible regressions. Curation prepares cases; application changes are made
+through the development process.
 
 ### Dynamics
 
 ```mermaid
 flowchart LR
-    T["1. Testing"] -->|Approved change deployed| M["2. Monitoring"]
+    T["1. Evaluation"] -->|Approved change deployed| M["2. Monitoring"]
     M -->|Candidate interactions| C["3. Curation"]
-    C -->|New regression cases| T
+    C -->|Curated evaluation cases| T
 ```
 
 The cycle connects previously unknown failures to future validation. Monitoring
@@ -94,7 +105,7 @@ releases, while allowing refinements as the team learns about the system.
 
 ## Consequences and limits
 
-The intended benefit is a regression suite informed by actual use and a repeatable
+The intended benefit is an evaluation suite informed by actual use and a repeatable
 path from observed defects to validation of subsequent changes. Teams also take
 on the cost of collecting interactions, reviewing candidates, and maintaining and
 running the growing suite.
@@ -112,7 +123,7 @@ of the implementation.
 
 | Case | Context | Analysis | Implementation |
 | --- | --- | --- | --- |
-| Divination | RAG assistant for D&D questions | [Case study](cases/divination/README.md) — current stages and remaining connection to the eval dataset | [Local implementation](cases/divination/implementation/README.md) |
+| Divination | RAG assistant for D&D questions | [Case study](cases/divination/README.md) — implemented stages, a manual dataset handoff, and remaining evidence gaps | [Local implementation](cases/divination/implementation/README.md) |
 | DeepEval + Confident AI | Evaluation framework and platform for production feedback | [Case study](cases/deepeval/README.md) — documented workflow connecting evaluations, monitoring, and curation | [External framework](https://github.com/confident-ai/deepeval) |
 | Braintrust | Commercial platform for logging, human review, and evaluation | [Case study](cases/braintrust/README.md) — documented five-stage cycle with an explicit annotation stage read as curation | [External documentation](https://www.braintrust.dev/docs/workflow) |
 | MLflow | Open-source platform with tracing, review queues, datasets, and pytest-based regression tests | [Case study](cases/mlflow/README.md) — documented "testing loop" from captured failures to a CI gate | [External documentation](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/) |
@@ -132,5 +143,7 @@ Git submodule are indexed at the referenced commit.
   (in Portuguese).
 
 The pattern is under refinement. The PDFs are document snapshots; this README
-records the working description, including implementation-defined acceptance
-criteria.
+records the working description, including implementation-defined delivery
+policies. The case reassessment distinguishes evidence for the feedback loop
+from evidence for result interpretation and delivery decisions; it does not
+claim that every documented workflow demonstrates every responsibility.

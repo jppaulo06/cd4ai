@@ -1,62 +1,56 @@
 # Divination figures
 
-These figures illustrate the CD4AI responsibilities in Divination at commit
-`44e6194`. They were created on 2026-09-20.
+The current figures use the English admin interface and English demonstration
+content, captured on **2026-09-21 (America/Sao_Paulo)**. The exact UTC timestamp is
+in the [capture receipt](capture/capture-receipt.json).
 
 | File | Content |
 | --- | --- |
-| [divination-monitoring.png](divination-monitoring.png) | Original browser screenshot of `/admin/monitoring`, before the illustrated review. |
-| [divination-curation.png](divination-curation.png) | Original browser screenshot of `/admin/curation/sampling`, with retrieved context expanded and a rationale entered. |
-| [divination-defects.png](divination-defects.png) | Original browser screenshot of `/admin/curation/defects`, after confirming that answer as defective. |
-| [divination-cd4ai-annotated.png](divination-cd4ai-annotated.png) | AI-assisted annotated adaptation of the first two screenshots, with the documented manual return to testing. |
+| [Monitoring](divination-monitoring-en.png) | Unedited browser capture before the illustrated review. |
+| [Curation](divination-curation-en.png) | Unedited browser capture with retrieved context expanded and an English rationale entered. |
+| [Confirmed defects](divination-defects-en.png) | Unedited browser capture after submitting that review through the real API. |
+| [CD4AI figure](divination-cd4ai-annotated-en.png) | Annotated adaptation of monitoring and curation, with the documented manual return to testing. |
 
 ## Capture conditions
 
-The unchanged Vue frontend ran locally against a temporary FastAPI application
-mounting Divination's actual `MonitoringRouter` and `CurationRouter`. Its actual
-`SqlInteractionSink`, `DetectorRunner`, `CandidateQuery`, and `CurationStore`
-operated on an isolated, in-memory SQLite database. The chat/RAG server and model
-providers were not started. No application files or existing databases were
-modified.
+The Vue frontend ran against a temporary FastAPI app mounting Divination's actual
+`MonitoringRouter` and `CurationRouter`. Its `SqlInteractionSink`, `DetectorRunner`,
+`CandidateQuery`, and `CurationStore` operated on an isolated in-memory SQLite
+database. The implementation base is commit `44e6194`; the English frontend
+changes are retained in [admin-english.patch](capture/admin-english.patch).
 
-The database contained 12 hand-authored fixture interactions, each marked
-`source="synthetic"`, `model="demo-fixture"`, `template_name="demo"`, and
-`corpus_version="demo-v1"`. Answers, retrieval scores, latencies, feedback, and
-initial review records were demonstration inputs. Detector signals were computed
-by the implementation from those inputs. These numbers do not measure model
-performance or production traffic.
+The [demo server](capture/demo_server.py) creates 12 hand-authored interactions,
+marked `source="synthetic"`, `model="demo-fixture"`, `template_name="demo"`, and
+`corpus_version="demo-en-v1"`. Questions, answers, reference excerpts, scores,
+latencies, feedback, and initial reviews are demonstration inputs. The original
+detectors compute their signals from those inputs. No chat/RAG server, model
+provider, production database, or evaluation suite was used.
 
-The illustrated answer deliberately says `10d6` while its supplied reference says
-`8d6`. The sample came from the real sampling API and was reordered in the
-browser's saved sample to present that interaction first. The screenshot captures
-the expanded context and entered rationale. The subsequent **Aceitar** action
-submitted a review through the real API; the final screenshot shows its resulting
-defect record. Another seeded defect illustrates an interaction without detector
-signals. No case was promoted to the evaluation dataset.
+The illustrated answer says **10d6**, while its supplied reference says **8d6**.
+The capture script draws a real six-item stratified sample containing that
+interaction and places it first for presentation. **Confirm defect** submits the
+entered rationale through the real review API. The defects screenshot shows the
+resulting record alongside a seeded defect with no detector signals. No case was
+promoted to the evaluation dataset.
 
-Screenshots were captured with Playwright and Chromium at a 1440 × 1080 viewport.
-The monitoring image captures the viewport; the other two capture the full page.
-The three original PNGs are unedited browser captures. Temporary servers were
-stopped after capture.
+Playwright and Chromium captured a 1440 × 1080 viewport. Curation and defects use
+full-page capture after expansion animations finish. The PNGs above are original
+browser captures, with no text replacement or image retouching. The script stops
+both temporary servers when finished. See [reproduction instructions](capture/README.md).
 
 ## Annotation and interpretation
 
-The built-in `image_gen` tool combined the monitoring and sampling screenshots in
-image-edit mode. Its exact instructions are saved in
-[the edit prompt](divination-cd4ai-annotated.prompt.txt). The result is an adapted
-rendering, not a pixel-preserving overlay; consult the original screenshots for
-exact interface text and values. The figure was visually checked against them
-for the illustrated discrepancy, stage labels, and arrow directions.
+The built-in `image_gen` tool composed the English monitoring and curation
+captures using the earlier figure as a layout reference. The exact
+[edit prompt](divination-cd4ai-annotated-en.prompt.txt) is retained. This is an
+adapted rendering; the original PNGs preserve exact interface text and values.
 
-Blue **testing**, teal **monitoring**, and amber **curation** match the
-[DeepEval figure](../../deepeval/assets/README.md). The added CD4AI framing belongs
-to this case study. Sampling, heuristic signals, human review, and command names
-are Divination implementation choices, not additional pattern requirements.
+Blue **testing**, teal **monitoring**, and amber **curation** match the other
+cases. The testing card shows documented commands: `tests/evals/.dataset.json`
+is relative to `backend/`; `make eval` and `make eval-conversations` run from the
+implementation root. The dashed arrow denotes manual case creation, not an
+automated promotion or a demonstrated fix.
 
-The testing card depicts the workflow in the
-[evaluation guide](../implementation/backend/tests/evals/README.md#adding-a-regression-case-manually).
-Its `tests/evals/.dataset.json` path is relative to Divination's `backend/`;
-`make eval` and `make eval-conversations` run from the implementation root.
-The dashed arrow explicitly represents manual case creation. No evaluation suite
-was run for these figures, and the return arrow does not establish an automated
-deployment or a verified fix.
+The earlier Portuguese images and their [original provenance](README-pt-2026-09-20.md)
+remain available. The current figure uses new browser captures of the translated
+interface, rather than translated text painted over the old screenshots.

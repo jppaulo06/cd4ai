@@ -18,3 +18,20 @@ original pages; the capture header and footer were added locally.
 
 These are dated web snapshots, not documentation pinned to a software release.
 Keep these files when adding newer captures, so the evidence remains available.
+
+
+## Additional sources captured on 2026-10-31
+
+| Source | Local copy | Evidence added |
+| --- | --- | --- |
+| [Compare experiments](https://docs.braintrust.dev/evaluate/compare-experiments) | [PDF](compare-experiments-2026-10-31.pdf) | Case-level comparisons, baseline selection, repeated trials, and CI reporting. |
+| [Run experiments in CI/CD](https://docs.braintrust.dev/evaluate/run-in-ci) | [PDF](run-in-ci-2026-10-31.pdf) | Evaluation exception behavior and customizable reporters for CI outcomes. |
+
+These are **text snapshots**, extracted from the downloaded article HTML and
+printed with Chromium. The extraction selects the article content, removes
+navigation and images, and retains text and code blocks present in the HTML,
+including multiple language examples when present. Image omissions are marked.
+They are not screenshots of the original rendered layout and do not capture
+interactive behavior or linked pages. The source URL and capture date appear
+inside each PDF. The previous `www.braintrust.dev/docs/` addresses redirected to
+`docs.braintrust.dev` during capture. September snapshots are retained unchanged.

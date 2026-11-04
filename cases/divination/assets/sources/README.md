@@ -5,6 +5,10 @@ The [case study](../../README.md) refers to commit
 retained by this repository's `implementation/` Git submodule. Its documentation
 and source files are already versioned, so this index references them directly.
 
+The English screenshots additionally use the preserved
+[admin-interface patch](../capture/admin-english.patch) against that base commit.
+The [capture guide](../capture/README.md) records how to reproduce the demonstration.
+
 | Source | Evidence for the case |
 | --- | --- |
 | [Evaluation guide](../../implementation/backend/tests/evals/README.md) | Evaluation suites and the manual path from a confirmed defect to a regression case. |

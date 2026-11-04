@@ -1,0 +1,103 @@
+{
+  "captured_at_utc": "2026-09-22T00:08:40.701063+00:00",
+  "viewport": {
+    "width": 1440,
+    "height": 1080
+  },
+  "source": "synthetic",
+  "review_submitted": true,
+  "evaluation_executed": false,
+  "dataset_promotion": false,
+  "summary_after_review": {
+    "interactions": 12,
+    "flagged_interactions": 4,
+    "pending_candidates": 3,
+    "reviewed_interactions": 3,
+    "signals_by_type": {
+      "unsupported_claim": 2,
+      "user_negative_feedback": 2,
+      "weak_retrieval": 2
+    },
+    "interactions_by_source": {
+      "synthetic": 12
+    },
+    "feedback": {
+      "positive": 4,
+      "negative": 2
+    },
+    "retrieval_scores": {
+      "count": 12,
+      "threshold": 0.7,
+      "below_threshold": 2,
+      "bins": [
+        {
+          "lo": 0.42,
+          "hi": 0.46166666666666667,
+          "count": 1
+        },
+        {
+          "lo": 0.46166666666666667,
+          "hi": 0.5033333333333333,
+          "count": 1
+        },
+        {
+          "lo": 0.5033333333333333,
+          "hi": 0.5449999999999999,
+          "count": 0
+        },
+        {
+          "lo": 0.5449999999999999,
+          "hi": 0.5866666666666667,
+          "count": 0
+        },
+        {
+          "lo": 0.5866666666666667,
+          "hi": 0.6283333333333333,
+          "count": 0
+        },
+        {
+          "lo": 0.6283333333333333,
+          "hi": 0.6699999999999999,
+          "count": 0
+        },
+        {
+          "lo": 0.6699999999999999,
+          "hi": 0.7116666666666667,
+          "count": 0
+        },
+        {
+          "lo": 0.7116666666666667,
+          "hi": 0.7533333333333333,
+          "count": 1
+        },
+        {
+          "lo": 0.7533333333333333,
+          "hi": 0.7949999999999999,
+          "count": 2
+        },
+        {
+          "lo": 0.7949999999999999,
+          "hi": 0.8366666666666667,
+          "count": 2
+        },
+        {
+          "lo": 0.8366666666666667,
+          "hi": 0.8783333333333333,
+          "count": 2
+        },
+        {
+          "lo": 0.8783333333333333,
+          "hi": 0.9199999999999999,
+          "count": 3
+        }
+      ]
+    },
+    "latency_ms": {
+      "p50": 1240,
+      "p95": 1600,
+      "max": 1690
+    }
+  },
+  "sample_size": 6,
+  "sample_flagged": 3
+}
