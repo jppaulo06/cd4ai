@@ -24,8 +24,15 @@ changes. This provides a direct connection to CD4AI.
 
 *Annotated adaptation of screenshots from MLflow's documentation. Teal marks
 monitoring, amber curation, and blue evaluation. The screens show separate examples;
-their results do not represent a cycle executed for this study. See the
-[originals and image sources](assets/README.md).*
+their results do not represent a cycle executed for this study. The arrow from
+review to evaluation summarizes case preparation; submitting feedback does not
+itself create a test.*
+
+Original screenshots: [Trace selection](assets/mlflow-traces-source.png) and
+[Focused review](assets/mlflow-review-source.png), from the
+[review-queue guide](https://mlflow.org/docs/latest/genai/assessments/review-queues/);
+[Regression results](assets/mlflow-tests-source.png), from the
+[regression-testing guide](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/).
 
 ## How the CD4AI cycle appears
 

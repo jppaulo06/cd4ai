@@ -18,5 +18,5 @@ come from the original pages; the capture header and footer were added locally.
 Embedded videos are represented only by their static player; watch them online.
 
 `latest` does not pin these snapshots to a software release. The earlier interface
-screenshots used in the case have their own [provenance](../README.md). Keep these
+screenshots used in the case have their own [source information](../../README.md#seeing-the-cycle-in-mlflow). Keep these
 PDFs when adding newer captures.

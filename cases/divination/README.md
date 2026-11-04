@@ -25,7 +25,15 @@ and prepare new evaluation cases, connecting observed behavior to evaluation.
 monitoring, and amber curation, using the same colors as the
 [DeepEval case](../deepeval/README.md). The screenshots use synthetic data;
 the testing panel depicts documented commands, not an executed evaluation.
-See [image provenance and originals](assets/README.md).*
+The dashed arrow represents manual case creation; no model or evaluation suite
+was run, and no case was added to the evaluation dataset.*
+
+Original screenshots: [Monitoring](assets/divination-monitoring-en.png),
+[Curation](assets/divination-curation-en.png), and
+[Confirmed defects](assets/divination-defects-en.png). The review compares an
+answer claiming **10d6** with a reference stating **8d6** and records the defect
+through Divination's review API. See the
+[capture guide](assets/capture/README.md) to reproduce the screenshots.
 
 ## How the CD4AI cycle appears
 

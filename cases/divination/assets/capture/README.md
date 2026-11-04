@@ -59,4 +59,4 @@ the illustrated interaction is deliberately presented first. UUIDs and timestamp
 vary between runs. The fixture definition is in [demo_server.py](demo_server.py).
 
 The [saved receipt](capture-receipt.json) belongs to the screenshots linked from
-[the figure index](../README.md).
+[the case study](../../README.md#seeing-the-cycle-in-divination).

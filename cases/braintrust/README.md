@@ -24,7 +24,13 @@ connection to curation in CD4AI.
 *Annotated adaptation of official interface screenshots. Teal marks monitoring,
 amber curation, and blue evaluation. These are separate published examples, not
 successive steps of one observed interaction; the playground shows a configured
-comparison, not completed results. See the [originals and image sources](assets/README.md).*
+comparison, not completed results.*
+
+Original screenshots: [Logs](assets/braintrust-logs-source.png), from the
+[observability documentation](https://www.braintrust.dev/docs/observe);
+[Human review](assets/braintrust-review-source.png) and
+[Playground](assets/braintrust-playground-source.png), from
+[Evals for PMs](https://www.braintrust.dev/blog/evals-for-pms).
 
 ## How the CD4AI cycle appears
 

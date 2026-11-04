@@ -3,7 +3,7 @@
 Captured on **2026-09-21** from the official documentation. These PDFs preserve
 the key pages linked by the [case study](../../README.md). The capture date is
 separate from the case's review date and the original workflow screenshot's
-[provenance](../README.md).
+[source information](../../README.md#reading-the-developmentproduction-loop-through-cd4ai).
 
 | Source | Local copy | Evidence for the case |
 | --- | --- | --- |

@@ -19,4 +19,4 @@ The [capture guide](../capture/README.md) records how to reproduce the demonstra
 
 Initialize the submodule using the [case's setup instructions](../../README.md#run-the-implementation)
 to read the local files. The commit link above also provides access to the same
-revision online. The local screenshots have separate [provenance](../README.md).
+revision online. The [capture guide](../capture/README.md) documents the local screenshots.
