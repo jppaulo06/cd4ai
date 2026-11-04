@@ -59,5 +59,4 @@ the illustrated interaction is deliberately presented first. UUIDs and timestamp
 vary between runs. The fixture definition is in [demo_server.py](demo_server.py).
 
 The [saved receipt](capture-receipt.json) belongs to the screenshots linked from
-[the figure index](../README.md). The CD4AI annotated composition is generated
-separately; its [prompt](../divination-cd4ai-annotated-en.prompt.txt) is retained.
+[the figure index](../README.md).
