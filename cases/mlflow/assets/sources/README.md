@@ -20,3 +20,17 @@ Embedded videos are represented only by their static player; watch them online.
 `latest` does not pin these snapshots to a software release. The earlier interface
 screenshots used in the case have their own [source information](../../README.md#seeing-the-cycle-in-mlflow). Keep these
 PDFs when adding newer captures.
+
+## Additional source captured on 2026-11-08
+
+| Source | Local copy | Evidence for the case |
+| --- | --- | --- |
+| [What is agent observability and quality?](https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality) (Databricks) | [PDF](agent-observability-and-quality-2026-11-08.pdf) · 3 pages | Databricks' quality loop: finding issues, curating datasets, writing scorers, evaluating fixes, and monitoring production. |
+
+Printed in Chromium from the server-rendered article of the AWS version of the
+page, last updated October 8, 2026. Navigation and the table of contents were
+omitted; interactive behavior and linked pages are not captured. The page embeds
+the quality-loop diagram as a vector image, which the PDF preserves; the
+[original diagram](../databricks-quality-loop-source.svg) is also kept
+separately. Text and images come from the original page; the capture header and
+footer were added locally.

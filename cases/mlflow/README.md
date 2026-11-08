@@ -4,7 +4,8 @@
 
 **Evidence basis:** official MLflow documentation and its interface screenshots.
 This case maps documented capabilities to CD4AI; no MLflow server or evaluation
-was run for this review. This revision uses the retained September 21 snapshots.
+was run for this review. This revision uses the retained September 21 snapshots
+and a Databricks page captured on November 8, 2026.
 
 Key sources: [dated PDF snapshots](assets/sources/README.md).
 
@@ -68,3 +69,25 @@ dataset—for example, the proportion of answers judged correct. A test can use
 those assessments to require specific criteria to pass. In the guide's example,
 every scorer must pass for every case; otherwise, an assertion fails the CI job.
 The team can require that job to pass before merging a change.
+
+## Related workflow: Databricks' quality loop
+
+Databricks, which created MLflow and offers it as a managed service, recommends
+its own "quality loop" for improving agents
+([documentation](https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality),
+[PDF](assets/sources/agent-observability-and-quality-2026-11-08.pdf)). It differs
+from MLflow's testing loop described above but builds on the same capabilities.
+
+![The Databricks quality loop annotated with CD4AI stages: finding an issue and monitoring production as monitoring; collecting feedback, curating a dataset, and writing a scorer as curation; evaluating the fix as evaluation.](assets/databricks-quality-loop-annotated.png)
+
+*Annotated adaptation of the diagram in the Databricks documentation; the CD4AI
+labels are our interpretation. Tracing the agent is setup, and fixing it belongs
+to development; neither is a CD4AI stage. See the
+[original diagram](assets/databricks-quality-loop-source.svg).*
+
+Finding an issue and monitoring production correspond to monitoring. Collecting
+feedback, curating a dataset, and writing a scorer correspond to curation; the
+same scorer later runs on live traffic during monitoring. Evaluating the fix
+corresponds to evaluation: the team re-runs the dataset "to confirm the fix — and
+that you didn't break anything else." The page does not describe how a change is
+approved for deployment; MLflow's testing loop covers that step with its CI gate.
