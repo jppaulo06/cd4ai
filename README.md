@@ -136,6 +136,18 @@ Key supporting pages are preserved as dated PDFs in each case's `assets/sources/
 with an index of original URLs and capture details. Sources already retained in a
 Git submodule are indexed at the referenced commit.
 
+### Scope of the case studies
+
+The cases map documented capabilities and, where available, inspected source
+code to CD4AI. They show how the feedback loop can be supported; they do not
+report a team observed completing the cycle or demonstrate measured quality
+improvements. Each case identifies its evidence sources and review dates.
+
+Available tooling does not establish how a particular team handles unresolved
+failures or enforces delivery decisions. Missing evidence means a practice was
+not verified in the reviewed material, not that the product cannot support it.
+Case-specific gaps are noted alongside the relevant claims.
+
 ## Project documents
 
 - [CD4AI paper draft](files/miniplop-cd4ai.pdf): academic presentation of the pattern.

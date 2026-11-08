@@ -26,7 +26,9 @@ monitoring, and amber curation, using the same colors as the
 [DeepEval case](../deepeval/README.md). The screenshots use synthetic data;
 the testing panel depicts documented commands, not an executed evaluation.
 The dashed arrow represents manual case creation; no model or evaluation suite
-was run, and no case was added to the evaluation dataset.*
+was run, and no case was added to the evaluation dataset. The figure's
+testing/regression labels refer to evaluation and case preparation; regression
+protection requires previously established behavior.*
 
 Original screenshots: [Monitoring](assets/divination-monitoring-en.png),
 [Curation](assets/divination-curation-en.png), and
@@ -68,19 +70,6 @@ also documents `--ignore-errors` and `--skip-on-missing-params`: success does no
 establish that every metric was assessed. This is a material qualification when
 describing the acceptance rule. Repository branch protection and an actual
 deployment gate were not verified; a failing job alone does not prove enforcement.
-
-## Evidence and limits
-
-The inspected implementation supplies monitoring, human review, and executable
-evaluations, with a documented manual handoff to the dataset. The source supports
-these connections, but the synthetic screenshots do not demonstrate that one
-observed failure completed the cycle. A reproducible execution and an explicit
-policy for unresolved cases would strengthen this case. These are identified
-gaps, not changes made to the implementation during this reassessment.
-
-The older illustration uses testing/regression terminology. Here, case creation
-belongs to evaluation preparation; regression protection requires evidence that
-the relevant behavior was previously established.
 
 ## Run the implementation
 

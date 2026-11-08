@@ -73,9 +73,3 @@ Experiments can also [run in CI](https://docs.braintrust.dev/evaluate/run-in-ci)
 and report results on pull requests. Low scores do not automatically fail the
 check: the team can define a custom reporter that applies its acceptance rules.
 Those rules connect evaluation results to delivery decisions.
-
-## Evidence and limits
-
-This case examines documented capabilities, not a team observed completing the
-cycle. The reviewed sources do not establish a particular team's policy for
-unresolved failures or demonstrate a measured quality improvement.

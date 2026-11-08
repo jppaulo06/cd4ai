@@ -49,19 +49,16 @@ Do not assume that known issues are optional or that separate datasets are used.
 For each claim, identify whether it is documented guidance, an available
 capability, inspected implementation, or an observed execution. Record missing
 evidence as not documented in the reviewed sources, rather than as absent from
-the product. Separate an actual case lifecycle from an illustrative example.
+the product. Separate an actual case lifecycle from an illustrative example. Keep
+case-specific limitations alongside the claims they qualify. The shared
+[scope of the case studies](../README.md#scope-of-the-case-studies) is stated in
+the repository README and need not be repeated in each case.
 
 ## Implementation choices
 
 Describe the choices that help explain this case: for example, human sampling,
 AI-assisted review, evaluation criteria, or the cadence of each stage. These are
 decisions of this implementation, not additional requirements of CD4AI.
-
-## Limitations and lessons
-
-Explain what the case demonstrates, what remains unverified or incomplete, and
-what it suggests for refining or applying the pattern. Separate measured outcomes
-from expected benefits.
 
 ## References
 

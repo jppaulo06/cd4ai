@@ -42,6 +42,8 @@ feedback paths. The annotated adaptation below highlights the CD4AI stages:
 *Annotated adaptation of the supplied screenshot, corresponding to DeepEval's
 [multi-turn evaluation workflow](https://deepeval.com/guides/guides-multi-turn-evaluation#workflows-for-multi-turn-evals).
 The CD4AI labels are our interpretation; curation is implicit in the return path.
+The figure's “Testing” label corresponds to evaluation; the return path prepares
+cases whose expected behavior may not yet be achieved.
 See the [original screenshot](assets/deepeval-workflow-original.jpg).*
 
 Its labels map to CD4AI as follows:
@@ -96,13 +98,3 @@ or how its reports separate continuing failures from newly worsened behavior.
 A threshold establishes whether a criterion was met; attributing a failure to a
 change requires additional historical or comparative evidence. Metadata could
 support that process, but the existence of metadata is not evidence of its use.
-
-## Evidence and limits
-
-The case supports a documented production-to-development loop, reviewed dataset
-preparation, and an assertion-based CI mechanism. It does not establish a complete
-known-issue lifecycle or an observed deployment decision. The review leaves those
-responsibilities unverified rather than assuming the tools cannot support them.
-The supplied workflow image uses the earlier testing terminology; its return
-path is interpreted here as preparing evaluation cases, including cases whose
-expected behavior may not yet be achieved.

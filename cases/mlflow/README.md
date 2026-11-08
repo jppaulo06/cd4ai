@@ -67,9 +67,3 @@ performance across a collection of cases. A test adds assertions that require
 particular criteria to pass. In the guide's example, every scorer must pass
 for every case; a failed assertion fails the CI job. Requiring that job to pass
 before merging connects these checks to delivery decisions.
-
-## Evidence and limits
-
-This case examines documented capabilities, not a team observed completing the
-cycle. The reviewed sources do not establish how a particular team handles
-unresolved failures or demonstrate a measured quality improvement.
