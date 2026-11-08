@@ -19,12 +19,13 @@ connection to curation in CD4AI.
 
 ## Seeing the cycle in Braintrust
 
-![CD4AI in Braintrust: the Logs interface supports monitoring, Human review records judgments and expected values, and Playgrounds compares changes on a selected dataset.](assets/braintrust-cd4ai-annotated.png)
+![CD4AI in Braintrust: 1. Evaluation runs retained cases and applies CI acceptance rules; 2. Monitoring uses logs, dashboards, Patterns, and user feedback to select interactions; 3. Curation reviews interactions and prepares cases that return to evaluation.](assets/braintrust-cd4ai-annotated.png)
 
-*Annotated adaptation of official interface screenshots. Teal marks monitoring,
-amber curation, and blue evaluation. These are separate published examples, not
-successive steps of one observed interaction; the playground shows a configured
-comparison, not completed results.*
+*Evaluation (blue), monitoring (teal), and curation (amber), with supporting
+excerpts from official interface screenshots. The arrows represent CD4AI workflow
+connections, not automatic transitions between Braintrust features. The excerpts
+show separate published examples; the playground illustrates configuration,
+not completed evaluation results.*
 
 Original screenshots: [Logs](assets/braintrust-logs-source.png), from the
 [observability documentation](https://www.braintrust.dev/docs/observe);
@@ -109,7 +110,3 @@ The sources support a documented feedback loop and configurable comparison and
 delivery mechanisms. They do not document a particular team's unresolved-issue
 policy or follow one observed case through discovery, a confirmed fix, and later
 regression protection. No outcome or improvement is measured in this study.
-
-The existing illustration predates the terminology refinement. Any “Testing”
-label in it corresponds to the broader evaluation stage; the image remains an
-illustration of separate interface examples, not evidence of an executed cycle.
