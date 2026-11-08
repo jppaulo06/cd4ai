@@ -1,100 +1,74 @@
 # Case study: DeepEval + Confident AI
 
-**Last reviewed:** 2026-10-31
+**Last reviewed:** 2026-11-08
 
-**Evidence basis:** official documentation and selected files from DeepEval's
-public `main` branch in the original September 20 review. The October 31
-reassessment uses the retained September 21 documentation snapshots; it does not
-claim a fresh inspection of the upstream implementation. This is an analysis of a
-documented workflow and its supporting tools. No application or platform account
-was used to execute the cycle during this review. Upstream links are mutable.
+**Evidence basis:** official DeepEval and Confident AI documentation. This case
+maps a documented workflow to CD4AI; no application or platform account was used
+to execute the cycle. This revision uses the retained September 21 snapshots.
 
 Key sources: [dated PDF snapshots](assets/sources/README.md).
 
 ## Context
 
-DeepEval is an open-source framework for evaluating LLM applications. It supports
-local evaluations and integrates with Confident AI, a separate platform for
-observability, evaluation reports, and collaborative dataset management. Either
-can be used independently. This case examines their combined workflow, as
-described in the [official FAQ](https://deepeval.com/docs/faq).
+DeepEval is an open-source framework for evaluating LLM applications. It
+integrates with Confident AI, a separate platform for observability, evaluation
+reports, and collaborative dataset management. In the workflow examined here,
+DeepEval runs evaluations, while monitoring and the review of production data
+take place on Confident AI.
 
-The connection to CD4AI is particularly clear in the
-[multi-turn evaluation guide](https://deepeval.com/guides/guides-multi-turn-evaluation#feed-production-data-back-to-development)
-([PDF](assets/sources/multi-turn-evaluation-2026-09-21.pdf)):
-it recommends turning failing production conversations into conversational
-goldens and adding them to the development dataset. This analysis maps that
-documented feedback loop to CD4AI; it does not imply that the maintainers use the
-CD4AI name.
+DeepEval's [multi-turn evaluation guide](https://deepeval.com/guides/guides-multi-turn-evaluation#workflows-for-multi-turn-evals)
+([PDF](assets/sources/multi-turn-evaluation-2026-09-21.pdf)) describes two
+environments that feed into each other, development and production. Failing
+production conversations return to the development dataset, "creating a
+continuous improvement loop." This provides a direct connection to CD4AI.
 
-## Reading the development–production loop through CD4AI
-
-The [AI agent evaluation guide](https://deepeval.com/guides/guides-ai-agent-evaluation)
-organizes evaluation around development, CI/CD, and production monitoring. The
-[multi-turn workflow](https://deepeval.com/guides/guides-multi-turn-evaluation#workflows-for-multi-turn-evals)
-also explicitly connects production failures back to development datasets.
-
-The workflow screenshot supplied for this study shows two environments and two
-feedback paths. The annotated adaptation below highlights the CD4AI stages:
+## Seeing the cycle in DeepEval
 
 ![CD4AI mapping of the DeepEval workflow: evaluation in the development panel, monitoring in the production panel, and curation along the return path from production to evaluation datasets.](assets/deepeval-cd4ai-annotated.png)
 
-*Annotated adaptation of the supplied screenshot, corresponding to DeepEval's
-[multi-turn evaluation workflow](https://deepeval.com/guides/guides-multi-turn-evaluation#workflows-for-multi-turn-evals).
-The CD4AI labels are our interpretation; curation is implicit in the return path.
-The figure's “Testing” label corresponds to evaluation; the return path prepares
-cases whose expected behavior may not yet be achieved.
-See the [original screenshot](assets/deepeval-workflow-original.jpg).*
+*Evaluation (blue), monitoring (teal), and curation (amber), marked on the
+workflow diagram from the multi-turn guide (page 4 of the PDF). Curation is
+implicit in the "Feed back to datasets" path. The figure's "Testing" and
+"regression cases" labels predate the current terminology; they correspond to
+evaluation and evaluation cases.*
 
-Its labels map to CD4AI as follows:
-
-| Workflow element | CD4AI interpretation |
-| --- | --- |
-| Define Scenarios → Simulate Conversations → Run Multi-Turn Metrics → Analyze Results | Evaluation: exercise retained scenarios and inspect evaluation results. |
-| Live Conversations → Async Evaluations → Monitor Trends | Monitoring: observe deployed behavior and look for problems. |
-| Feed back to datasets | The connection where curation selects useful interactions and prepares new evaluation cases. |
-
-The local **Iterate** path improves the development benchmark. The path from
-production back to datasets adds cases discovered during use. The second path is
-the key correspondence with CD4AI.
-
-The DeepEval workflow groups activities into development and production. CD4AI
-makes curation explicit in the transition from observed failures to reusable evaluation
-cases. The tools and techniques in this workflow are examples of how to implement
-these stages, not requirements of the pattern. CD4AI describes the responsibilities
-of the three stages and their feedback loop; each implementation chooses how to
-carry them out.
+Original screenshot: [workflow diagram](assets/deepeval-workflow-original.jpg).
 
 ## How the CD4AI cycle appears
 
-| Stage | Behavior in this workflow | Supporting evidence |
-| --- | --- | --- |
-| Evaluation | DeepEval evaluates application behavior against datasets and metrics, with assertions that can run in CI. | [Unit testing in CI/CD](https://deepeval.com/docs/evaluation-unit-testing-in-ci-cd) |
-| Monitoring | Instrumentation captures executions; Confident AI evaluates incoming data using configured metrics and sampling rules. | [Tracing](https://www.confident-ai.com/docs/llm-tracing/quickstart), [online evaluations](https://www.confident-ai.com/docs/llm-tracing/online-evals) |
-| Curation | Reviewers inspect selected interactions and record expected behavior. Dataset tools prepare cases for future evaluations. | [Annotation queues](https://www.confident-ai.com/docs/human-in-the-loop/annotation-queues), [dataset management](https://www.confident-ai.com/docs/llm-evaluation/dataset-management/manage-datasets) |
+### Monitoring: Finding Candidates for Review
 
-This mapping describes a workflow a team can assemble and operate; installing
-DeepEval alone does not establish the complete cycle.
+In production, conversations are logged to Confident AI as threads, and a metric
+collection evaluates them asynchronously. This is the diagram's **Live
+Conversations → Async Evaluations → Monitor Trends** path. Confident AI also
+ingests user feedback through its API, providing another source of candidates.
 
+### Curation: Reviewing Interactions and Preparing Cases
 
-## Result interpretation and delivery decisions
+Through [annotation queues](https://www.confident-ai.com/docs/human-in-the-loop/annotation-queues)
+([PDF](assets/sources/annotation-queues-2026-09-21.pdf)), reviewers annotate
+selected traces or conversations with a rating, an explanation, and the expected
+output or outcome. Items can be added by hand or by ingestion tasks that route
+matching production data into a queue.
 
-The archived [agent guide](assets/sources/agent-evaluation-2026-09-21.pdf), in
-“Evaluating AI agents In CI/CD,” describes metric thresholds and `assert_test`:
-failing metrics fail the build. This supports a policy that requires the selected
-checks to pass. Enforcing a merge or deployment restriction additionally depends
-on the surrounding pipeline configuration.
+Failing conversations can then be converted into goldens, DeepEval's evaluation
+cases, and added to the development dataset. In Confident AI's
+[dataset editor](https://www.confident-ai.com/docs/llm-evaluation/dataset-management/manage-datasets)
+([PDF](assets/sources/dataset-management-2026-09-21.pdf)), team members review
+goldens and finalize them once they are approved for use in evaluations.
 
-The [multi-turn guide](assets/sources/multi-turn-evaluation-2026-09-21.pdf), in
-“Feed production data back to development,” returns failing conversations to
-development datasets. The [dataset guide](assets/sources/dataset-management-2026-09-21.pdf)
-provides expected outputs, context, metadata, and review/finalization of goldens.
-Finalizing a golden concerns the evaluation data; it does not demonstrate that
-the application now satisfies the case.
+The diagram also has a local **Iterate** path, which refines scenarios from
+development results. The **Feed back to datasets** path adds cases discovered
+during use; this path corresponds to curation in CD4AI.
 
-These sources connect observed failures to subsequent evaluation, but do not
-specify how a team retains unresolved failing cases while enforcing CI assertions,
-or how its reports separate continuing failures from newly worsened behavior.
-A threshold establishes whether a criterion was met; attributing a failure to a
-change requires additional historical or comparative evidence. Metadata could
-support that process, but the existence of metadata is not evidence of its use.
+### Evaluation: Assessing Changes and Informing Delivery
+
+In development, DeepEval simulates conversations from the goldens and scores
+them with multi-turn metrics, as in the diagram's four development steps.
+
+For delivery, DeepEval's [agent evaluation guide](https://deepeval.com/guides/guides-ai-agent-evaluation)
+([PDF](assets/sources/agent-evaluation-2026-09-21.pdf)) shows pytest tests that
+call `assert_test` with metric thresholds. In CI, "failing metrics will fail the
+build," and the team can require that check to pass before merging. A golden
+that captures a still-unfixed failure would therefore also fail the build; the
+guides do not say how a team keeps such known limitations in the dataset.
