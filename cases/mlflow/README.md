@@ -61,9 +61,10 @@ versions, and check whether established behavior is preserved. MLflow's
 [dataset guide](assets/sources/evaluation-datasets-2026-09-21.pdf)
 describes these uses, including evaluation on problematic production examples.
 
-The [regression-testing guide](assets/sources/regression-testing-2026-09-21.pdf)
-illustrates two ways to use evaluation results. A dataset evaluation measures
-performance across a collection of cases. A test adds assertions that require
-particular criteria to pass. In the guide's example, every scorer must pass
-for every case; a failed assertion fails the CI job. Requiring that job to pass
-before merging connects these checks to delivery decisions.
+MLflow's [regression-testing guide](assets/sources/regression-testing-2026-09-21.pdf)
+distinguishes measuring application performance from enforcing acceptance
+criteria. An evaluation can report how well the application performs across a
+dataset—for example, the proportion of answers judged correct. A test can use
+those assessments to require specific criteria to pass. In the guide's example,
+every scorer must pass for every case; otherwise, an assertion fails the CI job.
+The team can require that job to pass before merging a change.
