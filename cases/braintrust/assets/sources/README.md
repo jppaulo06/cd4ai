@@ -35,3 +35,20 @@ They are not screenshots of the original rendered layout and do not capture
 interactive behavior or linked pages. The source URL and capture date appear
 inside each PDF. The previous `www.braintrust.dev/docs/` addresses redirected to
 `docs.braintrust.dev` during capture. September snapshots are retained unchanged.
+
+## Additional sources captured on 2026-11-08
+
+[Combined PDF](monitoring-review-ci-2026-11-08.pdf) of the official Markdown
+exports supporting the expanded monitoring and CI analysis:
+
+| Source | Evidence for the case |
+| --- | --- |
+| [Patterns](https://docs.braintrust.dev/observe/patterns) | Recurring findings, supporting traces, and automated investigation. |
+| [Dashboards](https://docs.braintrust.dev/observe/dashboards) | Moving from aggregate trends to the underlying traces. |
+| [Capture user feedback](https://docs.braintrust.dev/instrument/user-feedback) | Attaching ratings, corrections, and comments to traces. |
+| [Human review](https://docs.braintrust.dev/annotate/human-review) | Recording judgments and expectations; use in curation and evaluation. |
+| [Run experiments in CI/CD](https://docs.braintrust.dev/evaluate/run-in-ci) | Default exception handling and custom reporters for acceptance rules. |
+
+The PDF renders each page's Markdown export as text, tables, and code. Source
+URLs and the capture date appear before each article. Images are marked as
+omitted; interactive behavior and linked pages are not captured.
