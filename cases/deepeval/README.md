@@ -4,15 +4,16 @@
 
 **Evidence basis:** official DeepEval and Confident AI documentation. This case
 maps a documented workflow to CD4AI; no application or platform account was used
-to execute the cycle. This revision uses the retained September 21 snapshots.
+to execute the cycle. This revision uses the retained September 21 snapshots and
+Confident AI monitoring documentation captured on November 8, 2026.
 
 Key sources: [dated PDF snapshots](assets/sources/README.md).
 
 ## Context
 
 DeepEval is an open-source framework for evaluating LLM applications. It
-integrates with Confident AI, a separate platform for observability, evaluation
-reports, and collaborative dataset management. In the workflow examined here,
+integrates with Confident AI, a platform from the same company for observability,
+evaluation reports, and collaborative dataset management. In the workflow examined here,
 DeepEval runs evaluations, while monitoring and the review of production data
 take place on Confident AI.
 
@@ -40,16 +41,33 @@ Original screenshot: [workflow diagram](assets/deepeval-workflow-original.jpg).
 
 In production, conversations are logged to Confident AI as threads, and a metric
 collection evaluates them asynchronously. This is the diagram's **Live
-Conversations → Async Evaluations → Monitor Trends** path. Confident AI also
-ingests user feedback through its API, providing another source of candidates.
+Conversations → Async Evaluations → Monitor Trends** path. Because production
+data has no expected output, only
+[metrics that do not need one](https://www.confident-ai.com/docs/llm-tracing/online-evals)
+run on this traffic.
+
+[Classifiers](https://www.confident-ai.com/docs/metrics/classifiers) label
+traces and conversations, for example as a tool-call failure or negative
+sentiment, and [Signals](https://www.confident-ai.com/docs/llm-tracing/features/signals)
+highlights sudden increases in a label.
+[Failure Modes](https://www.confident-ai.com/docs/llm-tracing/features/failure-modes)
+groups flagged traces into recurring problems, each with evidence and a
+suggested fix. [Drift](https://www.confident-ai.com/docs/llm-tracing/features/monitors)
+compares application versions in production and flags sustained deterioration
+against a baseline version. Because each version handles different
+conversations, such a finding shows where to look; it does not by itself
+establish that the change caused the difference. Confident AI also ingests user
+feedback through its API.
 
 ### Curation: Reviewing Interactions and Preparing Cases
 
 Through [annotation queues](https://www.confident-ai.com/docs/human-in-the-loop/annotation-queues)
 ([PDF](assets/sources/annotation-queues-2026-09-21.pdf)), reviewers annotate
 selected traces or conversations with a rating, an explanation, and the expected
-output or outcome. Items can be added by hand or by ingestion tasks that route
-matching production data into a queue.
+output or outcome. Items can be added by hand or through
+[Workflows](https://www.confident-ai.com/docs/llm-tracing/workflows), which
+automatically route matching traces, such as those a classifier labels as an
+escalation, into a queue or a dataset.
 
 Failing conversations can then be converted into goldens, DeepEval's evaluation
 cases, and added to the development dataset. In Confident AI's

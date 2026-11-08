@@ -27,3 +27,24 @@ development”**, on page 9 of the multi-turn guide.
 
 These are dated web snapshots, not documentation pinned to a software release.
 Keep these files when adding newer captures, so the evidence remains available.
+
+## Additional sources captured on 2026-11-08
+
+[Combined PDF](confident-ai-monitoring-2026-11-08.pdf) · 23 pages, from the
+official Markdown exports supporting the expanded monitoring and curation
+analysis:
+
+| Source | Evidence for the case |
+| --- | --- |
+| [Documentation index](https://www.confident-ai.com/docs/llms.txt) (opening description only) | Confident AI builds and maintains DeepEval. |
+| [Evaluate Traces & Spans](https://www.confident-ai.com/docs/llm-tracing/online-evals) | Online evaluations run only metrics that need no expected output. |
+| [Classifiers](https://www.confident-ai.com/docs/metrics/classifiers) | LLM classifiers label traces and conversations; labels can be marked "Less is better". |
+| [Signals](https://www.confident-ai.com/docs/llm-tracing/features/signals) | Spikes and trends in classifier labels, linked to the underlying traces. |
+| [Failure Modes](https://www.confident-ai.com/docs/llm-tracing/features/failure-modes) | Recurring problems grouped from flagged traces, with evidence and suggested fixes. |
+| [Drift](https://www.confident-ai.com/docs/llm-tracing/features/monitors) | Production comparisons between application versions and a baseline version. |
+| [Workflows](https://www.confident-ai.com/docs/llm-tracing/workflows) | Automatic routing of matching traces into datasets, annotation queues, evaluations, and classifiers. |
+
+The PDF renders each page's Markdown export as text, tables, and code. Source
+URLs and the capture date appear before each article. Images are marked as
+omitted; interactive behavior and linked pages are not captured. The capture
+footer was added locally.
