@@ -13,9 +13,10 @@ Key sources: [dated PDF snapshots](assets/sources/README.md).
 
 Braintrust is a platform for observing, reviewing, and evaluating AI applications.
 Its [documented workflow](https://www.braintrust.dev/docs/workflow) ([PDF](assets/sources/workflow-2026-09-21.pdf)) connects
-production logs, human annotation, datasets, and experiments. The **Annotate**
-stage makes the preparation of evaluation data explicit, providing a clear
-connection to curation in CD4AI.
+production logs, human annotation, datasets, and experiments. Braintrust's
+annotation tools let reviewers assess interactions and record expected behavior.
+Selected interactions can then become evaluation cases, corresponding to the
+curation stage in CD4AI.
 
 ## Seeing the cycle in Braintrust
 
