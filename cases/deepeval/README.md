@@ -65,9 +65,10 @@ Through [annotation queues](https://www.confident-ai.com/docs/human-in-the-loop/
 ([PDF](assets/sources/annotation-queues-2026-09-21.pdf)), reviewers annotate
 selected traces or conversations with a rating, an explanation, and the expected
 output or outcome. Items can be added by hand or through
-[Workflows](https://www.confident-ai.com/docs/llm-tracing/workflows), which
-automatically route matching traces, such as those a classifier labels as an
-escalation, into a queue or a dataset.
+[Workflows](https://www.confident-ai.com/docs/llm-tracing/workflows). A workflow
+rule can automatically send matching traces, such as those a classifier labels
+as an escalation, to an annotation queue for review, or straight to a dataset as
+new goldens, which can then be reviewed in the dataset editor.
 
 Failing conversations can then be converted into goldens, DeepEval's evaluation
 cases, and added to the development dataset. In Confident AI's
@@ -75,9 +76,11 @@ cases, and added to the development dataset. In Confident AI's
 ([PDF](assets/sources/dataset-management-2026-09-21.pdf)), team members review
 goldens and finalize them once they are approved for use in evaluations.
 
-The diagram also has a local **Iterate** path, which refines scenarios from
-development results. The **Feed back to datasets** path adds cases discovered
-during use; this path corresponds to curation in CD4AI.
+The diagram also has an **Iterate** path that stays within development: the
+team analyzes results, adjusts the application or its scenarios, and runs the
+evaluation again. The **Feed back to datasets** path instead brings in cases
+discovered in production; this is the path that corresponds to curation in
+CD4AI.
 
 ### Evaluation: Assessing Changes and Informing Delivery
 
