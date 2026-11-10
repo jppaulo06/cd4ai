@@ -52,3 +52,17 @@ exports supporting the expanded monitoring and CI analysis:
 The PDF renders each page's Markdown export as text, tables, and code. Source
 URLs and the capture date appear before each article. Images are marked as
 omitted; interactive behavior and linked pages are not captured.
+
+## Additional sources captured on 2026-11-10
+
+[Combined PDF](datasets-and-evaluations-2026-11-10.pdf) of two official
+documentation pages supporting the explanation of datasets and experiment setup:
+
+| Source | Evidence for the case |
+| --- | --- |
+| [Datasets](https://docs.braintrust.dev/annotate/datasets) | Versioned collections of cases; inputs, optional expectations, metadata, and tags. |
+| [Use datasets in evaluations](https://docs.braintrust.dev/annotate/datasets/use-in-evaluations) | Selecting a named dataset or a specific version and configuring the application task and scorers. |
+
+The PDF renders the official Markdown exports as text and code. Source URLs and
+the capture date appear before each article. Interactive behavior and linked
+pages are not captured.
