@@ -150,6 +150,9 @@ Case-specific gaps are noted alongside the relevant claims.
 
 ## Project documents
 
+- [Capstone thesis (current draft)](files/capstone-cd4ai.pdf): compiled monograph
+  presenting the pattern, Divination reference implementation, external tool
+  case studies, and cross-case analysis.
 - [CD4AI paper draft](files/miniplop-cd4ai.pdf): academic presentation of the pattern.
 - [Capstone work plan](files/workplan.pdf): research objectives and methodology
   (in Portuguese).
