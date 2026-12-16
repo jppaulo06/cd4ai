@@ -1,200 +1,123 @@
-# CD4AI: A Pattern for Continuous Evaluation of AI-Enabled Systems
+# CD4AI: Continuous Evaluation for AI-Enabled Systems
 
-**Continuous Delivery for Artificial Intelligence (CD4AI)** is a software pattern
-for integrating automated evaluation into the delivery pipeline of AI-enabled
-systems through a feedback loop of **evaluation, monitoring, and curation**.
-Selected failures discovered during use become reusable evaluation cases that
-guide future changes—documenting unresolved limitations, testing proposed fixes,
-and protecting established behavior against regressions.
-
-This repository is the companion archive for the MAC0499 undergraduate capstone
-project at the Institute of Mathematics and Statistics, University of São Paulo
-(IME-USP). It hosts the pattern overview, the **Divination** reference
-implementation (as a Git submodule), three external platform case studies with
-dated documentation snapshots, and compiled project documents.
-
-## Context and problem
-
-Applications built around language foundation models can change behavior through
-edits to prompts, retrieved context, tools, and orchestration without retraining
-the underlying model. Because behavioral changes enter the regular software
-development workflow, evaluating AI-dependent behavior becomes part of the
-application team's delivery pipeline.
-
-Pre-deployment evaluations cannot anticipate every interaction that will occur
-in real use. Teams need a repeatable way to spot candidate failures during use,
-review them, and turn confirmed defects into reusable evaluation cases.
-
-A second problem arises when a suite tracks both established behavior and
-unresolved known limitations: a plain pass/fail summary cannot tell whether a
-change introduced a regression or an existing limitation persists. Evaluation
-must retain enough context to interpret results against a reference and guide a
-delivery decision.
-
-## Forces
-
-Addressing this problem requires balancing three tensions:
-
-- **Evidence vs. Evaluation Cost:** a single run of a probabilistic system
-  provides weak evidence about a change, yet repeated runs and larger suites
-  multiply API cost and CI wait time.
-- **Discovery vs. Review Effort:** broad observation surfaces more unanticipated
-  failures from use, yet each candidate must be checked against product
-  expectations, so selecting more candidates increases review workload.
-- **Visibility vs. Blocking:** keeping failing cases for unresolved defects
-  makes them visible and helps test fixes, yet requiring every case to pass
-  blocks unrelated changes, whereas removing those cases hides further decline.
-
-## Intent
-
-Support frequent delivery of AI-enabled systems by turning failures observed
-during use into reusable pipeline evaluations, preserving established behavior
-while keeping unresolved limitations visible.
-
-## Solution
-
-CD4AI connects three stages in a recurring feedback loop so that failures
-observed during use inform the evaluations run on later changes:
-
-### 1. Evaluation (before delivery)
-
-Runs inside the delivery pipeline and carries three required responsibilities:
-
-- **Execution (`1a`):** evaluate proposed changes against retained cases
-  (combining cases prepared from requirements with cases curated from observed
-  failures).
-- **Result interpretation (`1b`):** interpret results against a *reference*—ranging
-  from static pass criteria (fixed thresholds or assertions calibrated from team
-  expectations or earlier runs) to a recorded baseline of previous behavior or a
-  known-limitation marker—to assess whether behavior meets expectations,
-  improves, or regresses, or whether the comparison is inconclusive.
-- **Delivery policy (`1c`):** apply a team-defined policy specifying which
-  outcomes block delivery, how unresolved known limitations remain visible
-  without blocking unrelated changes, and how incomplete assessments (such as
-  API timeouts or invalid judge responses) are handled.
-
-### 2. Monitoring
-
-Observes interactions in the deployed system, records enough context to inspect
-what happened (such as inputs, conversation history, retrieved passages, tool
-calls, and outputs), and selects candidate interactions for review. Teams may
-combine explicit flags (user feedback, deterministic detectors, or automated
-scorers) with sampling of unflagged interactions. A flag only nominates a
-candidate; it does not confirm a defect on its own.
-
-### 3. Curation
-
-Reviews candidate interactions to distinguish real failures from noise and turns
-selected problems into reusable evaluation cases specifying scenario, expected
-behavior, and assessment criteria. Review may involve domain specialists,
-engineers, automated assistance, or both. Curated cases return to the evaluation
-stage—even before a fix exists—so the team can track limitations, assess fixes,
-and catch regressions. Application changes happen through normal development;
-curation prepares cases rather than editing product code.
-
-### Dynamics
+**CD4AI (Continuous Delivery for Artificial Intelligence)** is a practical
+pattern for evolving AI-enabled systems through a feedback loop of
+**evaluation, monitoring, and curation**. Real failures observed in use become
+reusable evaluation cases that guide future changes—tracking known limitations,
+testing fixes, and catching regressions before release.
 
 ```mermaid
 flowchart LR
-    T["1. Evaluation"] -->|Approved change deployed| M["2. Monitoring"]
+    E["1. Evaluation"] -->|Approved change deployed| M["2. Monitoring"]
     M -->|Candidate interactions| C["3. Curation"]
-    C -->|Curated evaluation cases| T
+    C -->|Reusable cases| E
 ```
 
-Beyond these required stages and responsibilities, CD4AI leaves concrete
-mechanisms as team-owned options: candidate selection methods, review workflows,
-reference representations, variability handling (such as repeated runs and
-statistical tests), policy rules, and scheduled runs to detect external model or
-retrieval drift.
+## Why CD4AI?
 
-## Consequences and limits
+Teams building LLM applications change behavior constantly through prompts,
+retrieval, tools, and orchestration—without retraining models. Two practical
+problems show up quickly in CI/CD:
 
-CD4AI provides an evaluation suite grounded in real use and a repeatable path
-from observed defects to validation of subsequent changes. In return, teams take
-on the ongoing cost of storing interactions, reviewing candidates, and running
-and maintaining a growing suite.
+1. **Pre-release tests miss real usage.** You cannot anticipate every user input
+   or failure mode up front, so your evaluation suite has to grow from real
+   interactions.
+2. **Pass/fail breaks down with known limitations.** If a suite keeps failing
+   cases for bugs you have not fixed yet, a plain pass/fail check cannot tell a
+   new regression apart from an existing limitation.
 
-Coverage still depends on which interactions are observed and selected for
-review. Detectors can miss failures, reviewers and automated judges can make
-mistakes, and probabilistic behavior complicates pass/fail decisions. Applying
-the pattern does not guarantee that every failure will be discovered or that a
-tested failure can never recur.
+## How the loop works
+
+CD4AI separates the loop into three stages, leaving specific tools and
+techniques up to the team:
+
+1. **Evaluation (in CI/CD)**
+   - **Run retained cases:** execute both requirement-based and curated cases on
+     proposed changes.
+   - **Compare against a reference:** interpret results against a reference—from
+     fixed thresholds or assertions up to a recorded baseline of past behavior
+     or known-limitation markers—to see what held, improved, or regressed.
+   - **Apply a delivery policy:** let the team define what blocks release, how
+     known limitations stay visible without blocking unrelated changes, and how
+     incomplete runs (timeouts, invalid judge outputs) are handled.
+2. **Monitoring (in production)**
+   - Log enough context to inspect failures (inputs, history, retrieved
+     passages, tool calls, outputs) and nominate candidates for review via user
+     feedback, deterministic detectors, automated scorers, or unflagged
+     sampling. A flag only raises suspicion; it does not confirm a defect.
+3. **Curation (review → reusable case)**
+   - Review candidates to separate real defects from noise and turn selected
+     problems into reusable cases (scenario, expected behavior, and grading
+     criteria). Cases can enter the suite before a fix exists; product fixes
+     happen through normal development.
+
+### Key trade-offs
+
+- **Evidence vs. Cost:** repeated runs reduce noise from probabilistic outputs,
+  but multiply API cost and CI time.
+- **Discovery vs. Review effort:** broader monitoring surfaces more failures,
+  but increases human review workload.
+- **Visibility vs. Blocking:** keeping known-failing cases exposes limitations
+  and tests fixes, but naive gating blocks unrelated pull requests.
+
+CD4AI makes evaluation repeatable and grounded in real use, at the ongoing cost
+of storing traces, reviewing candidates, and maintaining a growing suite.
+Detectors, reviewers, and judges can still miss failures, so the pattern reduces
+risk rather than guaranteeing perfection.
 
 ## Reference implementation: Divination
 
-To validate CD4AI concretely without depending on commercial evaluation
-platforms, we extended **Divination**—a retrieval-augmented generation (RAG)
-assistant for Dungeons & Dragons spellcasting rules originally created by Luiz
-Carlos Costa da Silva—across all three stages of the pattern.
+To show how CD4AI works end-to-end without commercial evaluation platforms, we
+extended **[Divination](https://github.com/jppaulo06/Divination)** (a RAG
+assistant for Dungeons & Dragons spellcasting rules, originally created by Luiz
+Carlos Costa da Silva) with:
 
-| Artifact | Summary | Links |
-| --- | --- | --- |
-| Divination (`24db217`) | Decoupled monitoring with five zero-LLM-cost detectors, stratified 50/50 human curation UI, 25 curated DeepEval cases, a versioned multi-attempt reference baseline (`20`–`31` attempts/case), and a two-stage Fisher exact pull-request delivery policy (`make eval-ci`). | [Implementation notes](cases/divination/README.md) · [Submodule](cases/divination/implementation/README.md) · [Source repo](https://github.com/jppaulo06/Divination) · [Versioned file index](cases/divination/assets/sources/README.md) |
+- version-stamped interaction logging and five zero-LLM-cost detectors,
+- a 50/50 stratified review UI for curating defects,
+- 25 curated DeepEval cases with a versioned multi-attempt baseline, and
+- a two-stage Fisher exact test pull-request gate (`make eval-ci`).
 
-Divination is kept separate from the external case studies below so that an
-author-built reference implementation is not scored alongside independent
-industry platforms.
+Read the [implementation notes](cases/divination/README.md), browse the pinned
+submodule (`24db217`) in
+[cases/divination/implementation](cases/divination/implementation/README.md), or
+check the [file index](cases/divination/assets/sources/README.md).
 
-## External case studies
+## How existing platforms fit CD4AI
 
-The three external case studies examine how widely used AI evaluation platforms
-document end-to-end workflows that exhibit CD4AI's stages, without referencing
-the pattern itself.
+We also mapped the official workflows of three widely used platforms to CD4AI:
 
-| Platform | Context | Analysis | Official docs |
+- **[DeepEval + Confident AI](cases/deepeval/README.md)** ([archived sources](cases/deepeval/assets/sources/README.md) · [official repo](https://github.com/confident-ai/deepeval))
+- **[Braintrust](cases/braintrust/README.md)** ([archived sources](cases/braintrust/assets/sources/README.md) · [official docs](https://www.braintrust.dev/docs/workflow))
+- **[MLflow + Databricks](cases/mlflow/README.md)** ([archived sources](cases/mlflow/assets/sources/README.md) · [official docs](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/))
+
+| CD4AI element | DeepEval + Confident AI | Braintrust | MLflow + Databricks |
 | --- | --- | --- | --- |
-| DeepEval + Confident AI | Open-source evaluation framework paired with a hosted observability and annotation platform | [Case study](cases/deepeval/README.md) · [Archived sources](cases/deepeval/assets/sources/README.md) | [DeepEval](https://github.com/confident-ai/deepeval) |
-| Braintrust | Commercial platform for tracing, human review, datasets, and baseline-diffed CI evaluations | [Case study](cases/braintrust/README.md) · [Archived sources](cases/braintrust/assets/sources/README.md) | [Braintrust Workflow](https://www.braintrust.dev/docs/workflow) |
-| MLflow + Databricks | Open-source tracing, review queues, datasets, and `pytest`-based regression checks (with Databricks live scorers) | [Case study](cases/mlflow/README.md) · [Archived sources](cases/mlflow/assets/sources/README.md) | [MLflow Regression Testing](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/) |
+| **Evaluation: run cases** | **Supported** — DeepEval runs retained goldens in CI. | **Supported** — CLI or GitHub Action on PRs. | **Supported** — `pytest` evaluation tests in CI. |
+| **Evaluation: compare with a reference** | **Supported** — Fixed thresholds in PRs; UI run diffs in Experiments. | **Supported** — PR diffs against a manual or automatic baseline run. | **Supported** — Fixed assertions in PRs; paired comparison API across runs. |
+| **Evaluation: delivery policy** | **Team-defined** — Thresholds fail CI; `flaky` skips blocking. | **Team-defined** — PR comments by default; custom reporter to block. | **Team-defined** — Failing test check blocks PR; known-limitation rule left to team. |
+| **Monitoring** | **Supported** — Online metrics, classifiers, Signals, Failure Modes, Drift, feedback. | **Supported** — Traces, Dashboards, Patterns, and user feedback. | **Supported** — Traces and user feedback; Databricks adds live scorers. |
+| **Curation** | **Supported** — Annotation queues, workflow routing, dataset editor. | **Supported** — Human review queues and versioned datasets. | **Supported** — Review queues; export to datasets or tests. |
 
-### Cross-case comparison
-
-Across the archived vendor guides, all three external workflows fit CD4AI's five
-core elements—supporting CI execution (`1a`), reference comparison (`1b`),
-monitoring (`2`), and human-assisted curation (`3`), while leaving release
-blocking policies (`1c`) to the team:
-
-| CD4AI Element | DeepEval + Confident AI | Braintrust | MLflow + Databricks |
-| --- | --- | --- | --- |
-| **1a. Evaluation:** Run retained cases | **Supported** — DeepEval runs retained goldens in CI. | **Supported** — CLI or GitHub Action on PRs; merge-gate setup left to team. | **Supported** — Evaluation tests run via `pytest` in CI on PRs. |
-| **1b. Evaluation:** Compare against a reference | **Supported** — Fixed thresholds in PR checks; UI diffs against a reference run in Experiments. | **Supported** — PR diffs against a manual or automatic baseline experiment. | **Supported** — Fixed assertions in PR checks; paired comparison API across runs. |
-| **1c. Evaluation:** Release decision (policy) | **Team-defined** — Thresholds fail CI; `flaky` option; decline rule unspecified. | **Team-defined** — PR comment by default; score blocking needs custom reporter. | **Team-defined** — Required test check blocks PR; known-limitation rule unspecified. |
-| **2. Monitoring:** Select candidates from use | **Supported** — Online metrics, classifiers, Signals, Failure Modes, Drift, feedback. | **Supported** — Traces, Dashboards, Patterns, and user feedback. | **Supported** — Traces and user feedback; Databricks adds live-traffic scorers. |
-| **3. Curation:** Turn problems into cases | **Supported** — Annotation queues, workflow routing, dataset finalization. | **Supported** — Human review queues; team adds traces to versioned datasets. | **Supported** — Review queues; export traces to datasets or write tests. |
-
-The main divergence lies in the *kind of reference* reaching pull-request checks
-(dynamic baseline diffs in Braintrust versus static thresholds or assertions in
-DeepEval and MLflow) and in how teams govern unresolved known limitations,
-run-to-run variability, and incomplete assessments.
-
-### Repository layout
-
-Each entry lives in `cases/<case-name>/`, structured around
-[cases/TEMPLATE.md](cases/TEMPLATE.md) with its analysis in `README.md` and
-archived vendor documentation (dated PDFs and text/Markdown snapshots with
-original URLs and capture dates) in `assets/sources/`. For Divination,
-`cases/divination/implementation/` is a Git submodule pinned to commit
-`24db217`.
+All three platforms cover the feedback loop, while diverging mainly on whether
+pull requests compare against **dynamic baselines** (Braintrust) or **static
+thresholds/assertions** (DeepEval, MLflow)—and leaving policies for known
+limitations, variability, and incomplete runs up to the team.
 
 ### Scope of the case studies
 
-The external cases map documented platform capabilities to CD4AI; they show how
-the feedback loop can be supported, not an empirical observation of a production
-team completing the cycle or measured quality gains. Each case records its
-archived evidence sources and review dates.
+Each case study maps documented capabilities using dated snapshots stored in
+`cases/<name>/assets/sources/` (following [cases/TEMPLATE.md](cases/TEMPLATE.md)).
+They show how the loop can be supported—not empirical measurements of teams in
+production. Missing details mean something was not documented in the reviewed
+material, not that a tool cannot support it.
 
-Available tooling does not establish how a particular team handles unresolved
-failures or enforces delivery decisions. Missing evidence means a practice was
-not verified in the reviewed material, not that the product cannot support it.
-Case-specific limitations are noted in each study.
+## Background and papers
 
-## Project documents
+CD4AI was developed as an undergraduate Computer Science capstone project at
+IME-USP. If you want the full formalization, methodology, and analysis:
 
-- [Capstone thesis (final version, 60 pages, 2026-12-16)](files/capstone-cd4ai.pdf):
-  complete MAC0499 thesis presenting the CD4AI pattern, Divination reference
-  implementation, three external case studies, cross-case analysis, and
-  discussion.
-- [XP 2026 MiniPLoP paper](files/miniplop-cd4ai.pdf): earlier workshop
-  presentation of the CD4AI pattern.
-- [Capstone work plan](files/workplan.pdf): initial research objectives and
-  methodology (in Portuguese).
+- **[Capstone thesis (PDF, 60 pages)](files/capstone-cd4ai.pdf)** — full pattern
+  definition, Divination implementation, platform studies, and discussion.
+- **[XP 2026 MiniPLoP paper (PDF)](files/miniplop-cd4ai.pdf)** — earlier
+  workshop presentation of the pattern.
+- **[Work plan (PDF, Portuguese)](files/workplan.pdf)** — initial project plan.
