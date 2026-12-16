@@ -66,3 +66,14 @@ documentation pages supporting the explanation of datasets and experiment setup:
 The PDF renders the official Markdown exports as text and code. Source URLs and
 the capture date appear before each article. Interactive behavior and linked
 pages are not captured.
+
+## Additional sources captured on 2026-11-15 and 2026-11-16
+
+Dated Markdown exports supporting the scorer, repeated-trial, error-handling,
+and custom-reporter analysis:
+
+| Source | Local copy | Captured | Evidence for the case |
+| --- | --- | --- | --- |
+| [Evaluate Output Quality with Scorers and Classifiers](https://docs.braintrust.dev/evaluate/write-scorers) | [Markdown](braintrust-write-scorers-2026-11-15.md) | 2026-11-15 | Code-based and LLM-judge scorers comparing outputs against expected values. |
+| [Braintrust Python SDK Reference, Version 0.50.0](https://docs.braintrust.dev/sdks/python/versions/0.50.0) | [Markdown](braintrust-sdk-python-0.50.0-2026-11-16.md) | 2026-11-16 | Experiment `trial_count`, scorer error handlers, and custom reporters. |
+| [Braintrust TypeScript SDK Reference, Version 3.44.0](https://docs.braintrust.dev/sdks/typescript/versions/3.44.0) | [Markdown](braintrust-sdk-typescript-3.44.0-2026-11-16.md) | 2026-11-16 | TypeScript SDK equivalents for repeated trials, error handling, and custom reporters. |

@@ -51,8 +51,8 @@ capability, inspected implementation, or an observed execution. Record missing
 evidence as not documented in the reviewed sources, rather than as absent from
 the product. Separate an actual case lifecycle from an illustrative example. Keep
 case-specific limitations alongside the claims they qualify. The shared
-[scope of the case studies](../README.md#scope-of-the-case-studies) is stated in
-the repository README and need not be repeated in each case.
+[scope of the case studies](../README.md#scope-of-the-case-studies) is
+stated in the repository README and need not be repeated in each case.
 
 ## Implementation choices
 
@@ -66,9 +66,10 @@ Link to the documentation, articles, source files, or shareable evidence support
 the analysis. Prefer versioned links when available. For closed-source cases,
 describe the accessible evidence and its scope.
 
-Archive the key external pages in `assets/sources/` as dated PDFs. Keep an index
-with the original URL, capture date, relevant evidence, and any selected tabs or
-other capture limits. Preserve older snapshots when updating a source. For sources
-already retained in a submodule, record the commit and file paths instead.
+Archive the key external pages in `assets/sources/` as dated PDFs or text/Markdown
+exports. Keep an index with the original URL, capture date, relevant evidence,
+and any selected tabs or other capture limits. Preserve older snapshots when
+updating a source. For sources already retained in a submodule, record the
+commit and file paths instead.
 
 If an executable example is available, link to its setup guide here.

@@ -1,13 +1,14 @@
-# Case study: MLflow
+# Case study: MLflow + Databricks
 
-**Last reviewed:** 2026-11-08
+**Last reviewed:** 2026-12-16
 
-**Evidence basis:** official MLflow documentation and its interface screenshots.
-This case maps documented capabilities to CD4AI; no MLflow server or evaluation
-was run for this review. This revision uses the retained September 21 snapshots
-and a Databricks page captured on November 8, 2026.
+**Evidence basis:** official MLflow and Databricks documentation and interface
+screenshots. This case maps documented capabilities to CD4AI; no production
+deployment was operated for this review. Sources include the September 21
+MLflow PDF snapshots, the November 8 Databricks quality-loop snapshot, and the
+November 16 MLflow 3.18.0 `compare_evaluations` API snapshot.
 
-Key sources: [dated PDF snapshots](assets/sources/README.md).
+Key sources: [dated snapshots](assets/sources/README.md).
 
 ## Context
 
@@ -63,12 +64,44 @@ versions, and check whether established behavior is preserved. MLflow's
 describes these uses, including evaluation on problematic production examples.
 
 MLflow's [regression-testing guide](assets/sources/regression-testing-2026-09-21.pdf)
-distinguishes measuring application performance from enforcing acceptance
-criteria. An evaluation can report how well the application performs across a
-dataset—for example, the proportion of answers judged correct. A test can use
-those assessments to require specific criteria to pass. In the guide's example,
-every scorer must pass for every case; otherwise, an assertion fails the CI job.
-The team can require that job to pass before merging a change.
+runs retained cases as `pytest` tests on pull requests.
+
+## Delivery decisions
+
+### Interpretation
+
+In the reviewed CI guide, pull-request tests interpret outputs against **static
+references** (fixed pass assertions).
+
+For dynamic cross-run comparison across each scorer, MLflow provides an
+experimental [`mlflow.genai.compare_evaluations`](https://mlflow.org/docs/3.18.0/api_reference/python_api/mlflow.genai.html#mlflow.genai.compare_evaluations)
+function ([snapshot](assets/sources/mlflow-compare-evaluations-3.18.0-2026-11-16.txt))
+that compares two runs over shared inputs using paired statistical tests
+(McNemar's test for binary values, Wilcoxon signed-rank otherwise), reports and
+excludes unpaired rows, requires at least six paired values, and includes an
+improvement assertion helper. Because paired tests check systematic shifts
+across shared inputs, regressions on individual inputs can be masked by
+improvements on others.
+
+### Policy
+
+MLflow's regression guide separates measuring from enforcing: dataset
+evaluations report aggregate metrics, whereas CI tests check fixed pass
+criteria and do not invoke `compare_evaluations`. In the guide's example, every
+scorer must pass on every case; any failed assertion fails `pytest` and blocks
+the pull request when required for merging.
+
+## Limitations
+
+- **Known limitations in CI:** the illustrated assertion does not separate an
+  unresolved known limitation from a new regression, so retaining an unfixed
+  case blocks unrelated pull requests.
+- **Comparison vs. regression gating:** the improvement helper checks for
+  overall improvement rather than acting as a per-case regression gate that
+  allows unchanged performance.
+- **Variability and incomplete assessments:** the reviewed guides note
+  LLM-judge non-determinism without describing per-case repetition, and leave
+  pull-request handling of judge or scorer errors unspecified.
 
 ## Related workflow: Databricks' quality loop
 

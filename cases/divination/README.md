@@ -18,7 +18,7 @@ questions originally developed by Luiz Carlos Costa da Silva using
 retrieval-augmented generation (RAG). This work extended Divination with
 decoupled monitoring, five offline candidate detectors, stratified human
 curation, single-turn and multi-turn DeepEval suites over 25 curated cases, a
-committed multi-attempt reference baseline, and a pure-Python delivery-policy
+versioned multi-attempt reference baseline, and a pure-Python delivery-policy
 runner independent of commercial evaluation platforms.
 
 ## Seeing the cycle in Divination
@@ -85,21 +85,27 @@ and `.githooks/pre-push` act as thin adapters over the same portable scripts.
 - **Offline checks (`make check`):** Ruff lint clean and **215 deterministic
   tests** passing across monitoring, curation, result recording, CI runner, and
   policy logic.
-- **25-case reference distribution:** 9 cases at 100%, 7 cases between 64% and
-  96.4% (16 total able to trigger a hard block at `0/6`, $p < 0.01$), and 9
-  cases at or below 55% (4 chronic limitations at `0/28`–`1/22`, 3
-  low-reliability cases at 16%–25%, and 2 intermediate cases at `11/26` and
-  `11/20`).
-- **Rate-limit resilience:** generating the 25th baseline
+- **25-case reference distribution:** 24 cases recorded on 2026-11-23 and the
+  25th (`revivify-vs-raise-dead`) added on 2026-12-15 (`20`–`31` attempts per
+  case). Nine cases pass 100%, seven pass between 64% and 96.4% (16 total able
+  to trigger a hard block at `0/6`, $p < 0.01$), and nine pass at most 55% (4
+  chronic limitations at `0/28`–`1/22`, 3 low-reliability cases at 16%–25%, and
+  2 intermediate cases at `11/26` and `11/20`).
+- **Rate-limit resilience (2026-12-15):** generating the 25th baseline
   (`revivify-vs-raise-dead`) hit `RateLimitError` on `46/58` attempts at
   `EVAL_WORKERS=2` (and the runner refused to save an incomplete baseline), then
   completed `19/20` + `1/1` retry at `EVAL_WORKERS=1` (`11/20`).
-- **Live pull-request run (`EVAL_WORKERS=1 make eval-ci`):** completed in
-  8 min 26 s with zero rate-limit errors across 30 total attempts (`25` initial
-  + `5` confirmation). Twenty-four cases matched their reference (keeping all
-  nine low-reliability cases non-blocking); `counterspell-mechanics` (reference
-  `17/20` on 2026-11-23) failed `0/6` ($p = 0.0004$) despite zero edits to
-  prompts, code, or corpus, producing `Decision: BLOCK (1 regression)`.
+- **Live pull-request run (`EVAL_WORKERS=1 make eval-ci`, 2026-12-15):**
+  completed in 8 min 26 s with zero rate-limit errors across 30 total attempts
+  (`25` initial + `5` confirmation). Twenty-four cases matched their reference
+  (keeping all nine low-reliability cases non-blocking); `counterspell-mechanics`
+  (reference `17/20` recorded on 2026-11-23) failed `0/6` ($p = 0.0004$) despite
+  zero edits to prompts, code, or spell corpus, producing
+  `Decision: BLOCK (1 regression)`. In five of the six attempts, the assistant
+  refused to answer citing missing spell context—staying faithful to the
+  retrieved text without inventing false details, yet failing rules correctness
+  and scoring zero on answer relevancy (illustrating silent external retrieval
+  or hosted-model drift).
 - **Known limits:** Fisher power floor requires reference pass rates $\ge 13/20$
   ($p = 0.0075$ at `0/6`) at the 20-attempt baseline minimum ($n_{\text{ref}} = 20$)
   to hard-block at $\alpha = 0.01$ (larger baselines allow slightly lower ratios

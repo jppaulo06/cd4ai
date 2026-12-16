@@ -1,0 +1,57 @@
+Source: https://mlflow.org/docs/3.18.0/api_reference/python_api/mlflow.genai.html#mlflow.genai.compare_evaluations
+Retrieved: 2026-11-16
+Text of the mlflow.genai.compare_evaluations entry extracted from the API reference HTML; the rest of the page is not archived.
+
+mlflow.genai.compare_evaluations(candidate_run_id: str, baseline_run_id: str, *, greater_is_better: dict[str, bool] | None = None, confidence_level: float = 0.95, log_results: bool = False) → mlflow.genai.evaluation.comparison.entities.ComparisonResult[source]
+Note
+Experimental: This function may change or be removed in a future release without warning.
+Compare two mlflow.genai.evaluate() runs with paired statistical tests.
+Rows of the two runs are paired on the evaluation request ID of their traces, falling
+back to a stable hash of the row inputs. Rows that cannot be paired are reported in the
+result and excluded from the statistics. Several feedbacks of one name on a trace (e.g.
+from a scorer returning a list of feedbacks) are averaged per trace, as
+mlflow.genai.evaluate() averages them into <scorer>/mean. Each scorer that
+produced feedback in both runs is then compared over the paired rows, with the test
+chosen from the paired values rather than from the type the scorer returned:
+Every paired value is 0 or 1 (booleans, yes/no ratings, but also int(x > 0.5)
+or 1.0/0.0 scorers): McNemar’s test, exact when there are fewer than 25
+discordant pairs and chi-square with continuity correction otherwise.
+Otherwise (including pass/fail scorers whose per-trace averages are fractional):
+Wilcoxon signed-rank test, exact up to 50 non-zero differences and with the normal
+approximation above, with the paired t-test reported alongside as t_test_p_value.
+Every scorer also gets the mean paired difference (candidate - baseline), a bias-corrected
+and accelerated (BCa) bootstrap confidence interval of that difference (fixed seed, so
+results are reproducible), Cohen’s d_z effect size and the numbers of tied and non-zero
+differences. A scorer with
+fewer than six paired values, the smallest sample at which a result can be significant at
+0.05, is reported with status "insufficient_pairs", and a warning is logged for
+scorers with fewer than ten. If no scorer produced valid feedback in both runs, a warning
+is logged and the result has no scorers.
+No correction for multiple comparisons is applied across scorers.
+Parameters
+candidate_run_id – ID of the evaluation run being assessed.
+baseline_run_id – ID of the evaluation run to compare against.
+greater_is_better – Per-scorer direction overrides, keyed by scorer name. Scorers not
+listed are assumed to be better when higher. Only affects
+ComparisonResult.assert_improved(); diff is always
+candidate - baseline.
+confidence_level – Confidence level of the bootstrap confidence interval.
+log_results – If True, log the comparison to the candidate run: metrics
+compare/<baseline_short_id>/<scorer>/{diff,ci_low,ci_high,p_value,effect_size,
+n_paired} and one compare/<baseline_short_id>.json artifact containing the
+full baseline run ID. <baseline_short_id> is the first 8 characters of the
+baseline run ID. Off by default, since every compared scorer adds six metrics to
+the run.
+Returns
+A ComparisonResult.
+Example:
+import mlflow
+baseline = mlflow.genai.evaluate(data=data, predict_fn=agent_v1, scorers=scorers)
+candidate = mlflow.genai.evaluate(data=data, predict_fn=agent_v2, scorers=scorers)
+result = mlflow.genai.compare_evaluations(
+candidate_run_id=candidate.run_id,
+baseline_run_id=baseline.run_id,
+)
+print(result.summary())
+result.assert_improved(scorers=["correctness"], alpha=0.05)
+</dl

@@ -1,4 +1,4 @@
-# MLflow — source snapshots
+# MLflow + Databricks — source snapshots
 
 Captured on **2026-09-21** from MLflow's official `latest` documentation. These
 PDFs preserve the pages supporting the [case study](../../README.md), independently
@@ -34,3 +34,9 @@ the quality-loop diagram as a vector image, which the PDF preserves; the
 [original diagram](../databricks-quality-loop-source.svg) is also kept
 separately. Text and images come from the original page; the capture header and
 footer were added locally.
+
+## Additional source captured on 2026-11-16
+
+| Source | Local copy | Evidence for the case |
+| --- | --- | --- |
+| [`mlflow.genai.compare_evaluations`](https://mlflow.org/docs/3.18.0/api_reference/python_api/mlflow.genai.html#mlflow.genai.compare_evaluations) (MLflow 3.18.0 Python API Reference) | [Text](mlflow-compare-evaluations-3.18.0-2026-11-16.txt) | Experimental paired statistical comparison across shared inputs (McNemar's test for binary values, Wilcoxon signed-rank otherwise), unpaired-row reporting, minimum 6 pairs, and improvement assertion helper. |

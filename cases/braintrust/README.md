@@ -1,13 +1,14 @@
 # Case study: Braintrust
 
-**Last reviewed:** 2026-11-08
+**Last reviewed:** 2026-12-16
 
-**Evidence basis:** official documentation and published interface screenshots.
-This case maps a documented workflow to CD4AI; no platform account was used to
-execute the cycle. Sources include the September and October snapshots and
-monitoring, human-review, and CI documentation reviewed on November 8, 2026.
+**Evidence basis:** official documentation, SDK references, and published
+interface screenshots. This case maps a documented workflow to CD4AI; no
+production deployment was operated for this review. Sources include the
+September, October, and November 8–10 PDF snapshots plus the November 15–16
+scorer and SDK snapshots.
 
-Key sources: [dated PDF snapshots](assets/sources/README.md).
+Key sources: [dated snapshots](assets/sources/README.md).
 
 ## Context
 
@@ -61,15 +62,53 @@ for subsequent evaluations.
 
 ### Evaluation: Assessing Changes and Informing Delivery
 
-Braintrust [experiments](https://docs.braintrust.dev/evaluate/run-in-code) run
-the application against a dataset and score its outputs. Cases prepared during
-curation can therefore be used to assess subsequent application changes.
+Braintrust experiments run the application against a versioned dataset
+([datasets snapshot](assets/sources/datasets-and-evaluations-2026-11-10.pdf))
+and grade outputs with code-based or LLM-judge
+[scorers](https://docs.braintrust.dev/evaluate/write-scorers)
+([snapshot](assets/sources/braintrust-write-scorers-2026-11-15.md)). Each input
+can be repeated multiple times as *trials* to expose run-to-run variation
+([Python SDK](assets/sources/braintrust-sdk-python-0.50.0-2026-11-16.md),
+[TypeScript SDK](assets/sources/braintrust-sdk-typescript-3.44.0-2026-11-16.md)).
 
-Results can be [compared with a reference experiment](https://docs.braintrust.dev/evaluate/compare-experiments)
-to inspect which cases improved or deteriorated. These comparisons help
-investigate potential regressions.
+Experiments run via CLI or a GitHub Action that posts results as a pull-request
+comment; the CI guide also suggests running a fast subset on pull requests and
+the full dataset on merges ([CI snapshot](assets/sources/run-in-ci-2026-10-31.pdf)).
 
-Experiments can also [run in CI](https://docs.braintrust.dev/evaluate/run-in-ci)
-and report results on pull requests. Low scores do not automatically fail the
-check: the team can define a custom reporter that applies its acceptance rules.
-Those rules connect evaluation results to delivery decisions.
+## Delivery decisions
+
+### Interpretation
+
+In Braintrust's [comparison view](https://docs.braintrust.dev/evaluate/compare-experiments)
+([snapshot](assets/sources/compare-experiments-2026-10-31.pdf)) and pull-request
+comments, the team compares an experiment against a chosen or automatic
+*baseline* experiment. Cases are matched by input, showing side-by-side scores
+and diffs; newly added inputs without a baseline counterpart appear as a dash.
+
+### Policy
+
+By default, the CLI returns a non-zero exit code on exceptions while score
+regressions alone do not fail it; the GitHub Action posts score-change
+summaries on pull requests and provides `terminate_on_failure` for evaluation
+errors. The SDKs also provide error handlers that can log a zero score when a
+scorer fails to run
+([Python SDK](assets/sources/braintrust-sdk-python-0.50.0-2026-11-16.md),
+[TypeScript SDK](assets/sources/braintrust-sdk-typescript-3.44.0-2026-11-16.md)).
+
+To block CI on score changes, teams write a custom *reporter* that reads the
+run's summary (average score changes and improvement/decline counts per scorer)
+and decides whether to fail the command
+([CI snapshot](assets/sources/run-in-ci-2026-10-31.pdf)).
+
+## Limitations
+
+- **Baseline selection discipline:** automatic baseline selection may pick a
+  recent unapproved run rather than accepted production behavior unless
+  configured deliberately.
+- **Variability criteria:** repeated trials expose variance, but the reviewed
+  guides leave the rule for separating random noise from a real regression to
+  the team.
+- **Known limitations and incomplete runs:** custom reporters can enforce CI
+  rules, yet the reviewed workflow leaves policies for tolerating known
+  limitations while catching further decline—and full PR handling of missing
+  scorer verdicts—to the team.

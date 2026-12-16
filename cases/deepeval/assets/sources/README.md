@@ -48,3 +48,17 @@ The PDF renders each page's Markdown export as text, tables, and code. Source
 URLs and the capture date appear before each article. Images are marked as
 omitted; interactive behavior and linked pages are not captured. The capture
 footer was added locally.
+
+## Additional sources captured on 2026-11-15 and 2026-11-16
+
+Dated Markdown and text exports supporting the result-interpretation, CI, and
+runner-configuration analysis:
+
+| Source | Local copy | Captured | Evidence for the case |
+| --- | --- | --- | --- |
+| [Experiment with AI Apps](https://www.confident-ai.com/docs/llm-evaluation/experiments) | [Markdown](confident-ai-experiments-2026-11-15.md) | 2026-11-15 | Comparing uploaded test runs against a base run in the Confident AI UI (single-turn view). |
+| [Unit Testing in CI/CD](https://deepeval.com/docs/evaluation-unit-testing-in-ci-cd) | [Text](deepeval-ci-2026-11-15.txt) | 2026-11-15 | Metric thresholds in CI, the `flaky` option, and designating an official reference run. |
+| [Flags and Configs](https://deepeval.com/docs/evaluation-flags-and-configs) | [Text](deepeval-flags-and-configs-2026-11-16.txt) | 2026-11-16 | Repeated runs per case, test-run hooks, and error-tolerant execution options. |
+
+Separate regression-testing views linked from the guides were not captured in
+these snapshots.
