@@ -46,12 +46,14 @@ that need review.
 ### Curation: Reviewing Interactions and Preparing Cases
 
 [Review queues](https://mlflow.org/docs/latest/genai/assessments/review-queues/)
+([PDF](assets/sources/review-queues-2026-09-21.pdf))
 let reviewers inspect selected traces and record feedback or expected behavior.
 For an incorrect answer, a reviewer can specify what the application should
 have produced.
 
 To make the interaction reusable, the team can add its input and expectations
 to an [evaluation dataset](https://mlflow.org/docs/latest/genai/datasets/)
+([PDF](assets/sources/evaluation-datasets-2026-09-21.pdf))
 or write a test that checks the desired behavior. Submitting review feedback
 alone does not create this check: preparing the case connects review to
 subsequent evaluation.
@@ -60,10 +62,12 @@ subsequent evaluation.
 
 Retained cases can be used to assess proposed fixes, compare application
 versions, and check whether established behavior is preserved. MLflow's
-[dataset guide](assets/sources/evaluation-datasets-2026-09-21.pdf)
+[dataset guide](https://mlflow.org/docs/latest/genai/datasets/)
+([PDF](assets/sources/evaluation-datasets-2026-09-21.pdf))
 describes these uses, including evaluation on problematic production examples.
 
-MLflow's [regression-testing guide](assets/sources/regression-testing-2026-09-21.pdf)
+MLflow's [regression-testing guide](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/)
+([PDF](assets/sources/regression-testing-2026-09-21.pdf))
 runs retained cases as `pytest` tests on pull requests.
 
 ## Delivery decisions
@@ -75,7 +79,7 @@ references** (fixed pass assertions).
 
 For dynamic cross-run comparison across each scorer, MLflow provides an
 experimental [`mlflow.genai.compare_evaluations`](https://mlflow.org/docs/3.18.0/api_reference/python_api/mlflow.genai.html#mlflow.genai.compare_evaluations)
-function ([snapshot](assets/sources/mlflow-compare-evaluations-3.18.0-2026-11-16.txt))
+function ([Text](assets/sources/mlflow-compare-evaluations-3.18.0-2026-11-16.txt))
 that compares two runs over shared inputs using paired statistical tests
 (McNemar's test for binary values, Wilcoxon signed-rank otherwise), reports and
 excludes unpaired rows, requires at least six paired values, and includes an
@@ -106,9 +110,9 @@ the pull request when required for merging.
 ## Related workflow: Databricks' quality loop
 
 Databricks, which created MLflow and offers it as a managed service, recommends
-its own "quality loop" for improving agents
-([documentation](https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality),
-[PDF](assets/sources/agent-observability-and-quality-2026-11-08.pdf)). It differs
+its own "quality loop" for improving agents in the
+[Databricks observability and quality guide](https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality)
+([PDF](assets/sources/agent-observability-and-quality-2026-11-08.pdf)). It differs
 from MLflow's testing loop described above but builds on the same capabilities.
 
 ![The Databricks quality loop annotated with CD4AI stages: finding an issue and monitoring production as monitoring; collecting feedback, curating a dataset, and writing a scorer as curation; evaluating the fix as evaluation.](assets/databricks-quality-loop-annotated.png)

@@ -45,15 +45,20 @@ collection evaluates them asynchronously. This is the diagram's **Live
 Conversations → Async Evaluations → Monitor Trends** path. Because production
 data has no expected output, only
 [metrics that do not need one](https://www.confident-ai.com/docs/llm-tracing/online-evals)
+([PDF](assets/sources/confident-ai-monitoring-2026-11-08.pdf))
 run on this traffic.
 
-[Classifiers](https://www.confident-ai.com/docs/metrics/classifiers) label
+[Classifiers](https://www.confident-ai.com/docs/metrics/classifiers)
+([PDF](assets/sources/confident-ai-monitoring-2026-11-08.pdf)) label
 traces and conversations, for example as a tool-call failure or negative
 sentiment, and [Signals](https://www.confident-ai.com/docs/llm-tracing/features/signals)
+([PDF](assets/sources/confident-ai-monitoring-2026-11-08.pdf))
 highlights sudden increases in a label.
 [Failure Modes](https://www.confident-ai.com/docs/llm-tracing/features/failure-modes)
+([PDF](assets/sources/confident-ai-monitoring-2026-11-08.pdf))
 groups flagged traces into recurring problems, each with evidence and a
 suggested fix. [Drift](https://www.confident-ai.com/docs/llm-tracing/features/monitors)
+([PDF](assets/sources/confident-ai-monitoring-2026-11-08.pdf))
 compares application versions in production and flags sustained deterioration
 against a baseline version. Because each version handles different
 conversations, such a finding shows where to look; it does not by itself
@@ -66,7 +71,8 @@ Through [annotation queues](https://www.confident-ai.com/docs/human-in-the-loop/
 ([PDF](assets/sources/annotation-queues-2026-09-21.pdf)), reviewers annotate
 selected traces or conversations with a rating, an explanation, and the expected
 output or outcome. Items can be added by hand or through
-[Workflows](https://www.confident-ai.com/docs/llm-tracing/workflows). A workflow
+[Workflows](https://www.confident-ai.com/docs/llm-tracing/workflows)
+([PDF](assets/sources/confident-ai-monitoring-2026-11-08.pdf)). A workflow
 rule can automatically send matching traces, such as those a classifier labels
 as an escalation, to an annotation queue for review, or straight to a dataset as
 new goldens, which can then be reviewed in the dataset editor.
@@ -87,21 +93,23 @@ CD4AI.
 
 In development, DeepEval runs retained goldens directly for single-turn inputs
 or via a simulated user for multi-turn scenarios, scoring outputs with
-code-based checks or LLM judges and saving results as a *test run*
-([agent guide](assets/sources/agent-evaluation-2026-09-21.pdf),
-[multi-turn guide](assets/sources/multi-turn-evaluation-2026-09-21.pdf)).
+code-based checks or LLM judges and saving results as a *test run*, as
+described in the [agent evaluation guide](https://deepeval.com/guides/guides-ai-agent-evaluation)
+([PDF](assets/sources/agent-evaluation-2026-09-21.pdf)) and the
+[multi-turn evaluation guide](https://deepeval.com/guides/guides-multi-turn-evaluation)
+([PDF](assets/sources/multi-turn-evaluation-2026-09-21.pdf)).
 
 ## Delivery decisions
 
 ### Interpretation
 
 In the reviewed [CI/CD guide](https://deepeval.com/docs/evaluation-unit-testing-in-ci-cd)
-([snapshot](assets/sources/deepeval-ci-2026-11-15.txt)), pull-request checks
+([Text](assets/sources/deepeval-ci-2026-11-15.txt)), pull-request checks
 interpret each metric against a **static reference** (fixed metric thresholds).
 
 For dynamic cross-run comparison, Confident AI's
 [Experiments](https://www.confident-ai.com/docs/llm-evaluation/experiments)
-([snapshot](assets/sources/confident-ai-experiments-2026-11-15.md)) compare
+([Markdown](assets/sources/confident-ai-experiments-2026-11-15.md)) compare
 uploaded test runs—including CI runs—against a chosen base run in the UI,
 showing average scores, diffs, and per-case outputs.
 
@@ -110,8 +118,9 @@ showing average scores, diffs, and per-case outputs.
 In the reviewed CI guide, every required metric must pass its threshold for
 each case, and failing metrics fail the CI job. Teams that want to block a
 decline relative to a stored run can add custom comparisons using saved outputs
-or test-run hooks ([Flags and Configs](https://deepeval.com/docs/evaluation-flags-and-configs),
-[snapshot](assets/sources/deepeval-flags-and-configs-2026-11-16.txt)).
+or test-run hooks, as documented in
+[Flags and Configs](https://deepeval.com/docs/evaluation-flags-and-configs)
+([Text](assets/sources/deepeval-flags-and-configs-2026-11-16.txt)).
 
 DeepEval supports marking cases or metrics as `flaky` so failures remain
 visible without failing CI, and Confident AI supports designating an *official
@@ -131,6 +140,8 @@ snapshots.
   team adds separate tracking.
 - **Run-to-run variability and incomplete runs:** DeepEval can repeat each case
   several times and offers error-tolerant options to continue past errors or
-  missing inputs ([snapshot](assets/sources/deepeval-flags-and-configs-2026-11-16.txt)),
+  missing inputs, as documented in
+  [Flags and Configs](https://deepeval.com/docs/evaluation-flags-and-configs)
+  ([Text](assets/sources/deepeval-flags-and-configs-2026-11-16.txt)),
   leaving statistical regression rules and incomplete-run blocking policies to
   the team.
