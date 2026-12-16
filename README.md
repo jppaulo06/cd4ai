@@ -11,8 +11,7 @@ This repository is the companion archive for the MAC0499 undergraduate capstone
 project at the Institute of Mathematics and Statistics, University of São Paulo
 (IME-USP). It hosts the pattern overview, the **Divination** reference
 implementation (as a Git submodule), three external platform case studies with
-dated documentation snapshots, and compiled project documents. The thesis LaTeX
-source lives in [cd4ai-capstone](https://github.com/jppaulo06/cd4ai-capstone).
+dated documentation snapshots, and compiled project documents.
 
 ## Context and problem
 
@@ -191,10 +190,10 @@ Case-specific limitations are noted in each study.
 
 ## Project documents
 
-- [Capstone thesis (final version, 58 pages, 2026-12-16)](files/capstone-cd4ai.pdf):
-  complete MAC0499 monograph presenting the CD4AI pattern, Divination reference
+- [Capstone thesis (final version, 60 pages, 2026-12-16)](files/capstone-cd4ai.pdf):
+  complete MAC0499 thesis presenting the CD4AI pattern, Divination reference
   implementation, three external case studies, cross-case analysis, and
-  discussion ([LaTeX source](https://github.com/jppaulo06/cd4ai-capstone)).
+  discussion.
 - [XP 2026 MiniPLoP paper](files/miniplop-cd4ai.pdf): earlier workshop
   presentation of the CD4AI pattern.
 - [Capstone work plan](files/workplan.pdf): initial research objectives and
