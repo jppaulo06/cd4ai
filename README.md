@@ -13,18 +13,16 @@ flowchart LR
     C -->|Reusable cases| E
 ```
 
-## Why CD4AI?
+## The problem
 
-Teams building LLM applications change behavior constantly through prompts,
-retrieval, tools, and orchestration—without retraining models. Two practical
-problems show up quickly in CI/CD:
+In LLM applications, edits to prompts, retrieval, tools, or orchestration can
+change behavior beyond the feature being developed—without retraining a model.
+Initial evaluations help validate expected behavior, but they cannot anticipate
+every interaction users will have in production, and trying to build a complete
+dataset up front slows delivery down.
 
-1. **Pre-release tests miss real usage.** You cannot anticipate every user input
-   or failure mode up front, so your evaluation suite has to grow from real
-   interactions.
-2. **Pass/fail breaks down with known limitations.** If a suite keeps failing
-   cases for bugs you have not fixed yet, a plain pass/fail check cannot tell a
-   new regression apart from an existing limitation.
+> How can a team validate rapidly evolving AI behavior when its initial
+> evaluation suite cannot cover the situations that emerge during use?
 
 ## How the loop works
 
